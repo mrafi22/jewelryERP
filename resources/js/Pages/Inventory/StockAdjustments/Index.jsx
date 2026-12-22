@@ -213,7 +213,7 @@ export default function StockAdjustmentsIndex({ adjustments, branches = [], prod
                         </h3>
                     </div>
 
-                    <div className="overflow-x-auto min-h-[320px] pb-40">
+                    <div className="overflow-x-visible min-h-[320px] pb-40">
                         <table className="w-full text-left border-collapse">
                             <thead>
                                 <tr className="bg-[#e68a1d] text-white">

@@ -19,17 +19,17 @@ class BranchPolicy
 
     public function create(User $user): bool
     {
-        return $user->hasPermissionTo('branches.create') && $user->isMainBranch();
+        return $user->hasPermissionTo('branches.create');
     }
 
     public function update(User $user, Branch $branch): bool
     {
-        return $user->hasPermissionTo('branches.edit') && $user->isMainBranch();
+        return $user->hasPermissionTo('branches.edit');
     }
 
     public function delete(User $user, Branch $branch): bool
     {
-        return $user->hasPermissionTo('branches.delete') && $user->isMainBranch();
+        return $user->hasPermissionTo('branches.delete');
     }
 
     public function restore(User $user, Branch $branch): bool

@@ -166,7 +166,7 @@ export default function Index({ products, categories, filters }) {
 
                 {/* Products Table Card */}
                 <div className="bg-white shadow-sm rounded-2xl border border-gray-100 p-4 pb-12 min-h-[350px]">
-                    <div className="overflow-x-auto min-h-[320px] pb-40">
+                    <div className="overflow-x-visible min-h-[320px] pb-40">
                         <table className="w-full text-xs text-left">
                             <thead>
                                 <tr className="bg-[#e68a1d] text-white">

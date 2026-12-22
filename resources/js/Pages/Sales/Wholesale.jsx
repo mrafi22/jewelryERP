@@ -186,7 +186,7 @@ export default function Wholesale({ sales = { data: [] }, branches = [], custome
 
             {/* Wholesale Sales Table */}
             <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 pb-52 min-h-[350px]">
-                <div className="overflow-x-auto pb-36">
+                <div className="overflow-x-visible pb-36">
                     <table className="w-full text-xs text-left">
                         <thead className="bg-amber-900 text-white font-bold uppercase tracking-wider text-[11px]">
                             <tr>

@@ -134,7 +134,7 @@ export default function Index({ expenses, accounts = [], branches = [], filters 
 
                 {/* Table Container */}
                 <div className="bg-white shadow-sm rounded-2xl border border-gray-100 p-4 pb-12 min-h-[350px]">
-                    <div className="overflow-x-auto min-h-[320px] pb-40">
+                    <div className="overflow-x-visible min-h-[320px] pb-40">
                         <table className="w-full text-left border-collapse">
                             <thead>
                                 <tr className="bg-[#e68a1d] text-white">

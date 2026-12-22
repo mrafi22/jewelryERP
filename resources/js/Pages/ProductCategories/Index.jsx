@@ -108,7 +108,7 @@ export default function Index({ categories, parentCategories }) {
                 )}
 
                 <div className="bg-white shadow-sm rounded-2xl border border-gray-100 p-6 pb-12 min-h-[350px]">
-                    <div className="overflow-x-auto min-h-[300px] pb-36">
+                    <div className="overflow-x-visible min-h-[300px] pb-36">
                         <table className="w-full text-xs text-left min-w-[750px]">
                             <thead>
                                 <tr className="bg-[#e68a1d] text-white">

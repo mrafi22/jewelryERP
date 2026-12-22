@@ -89,12 +89,12 @@ export default function Halkhata({
     // Digit converter helper for Bengali numerals
     const toBnDigits = (val) => {
         if (val === null || val === undefined) return '';
-        return String(val).replace(/[0-9]/g, d => ['爰ｦ','爰ｧ','爰ｨ','爰ｩ','爰ｪ','爰ｫ','爰ｬ','爰ｭ','爰ｮ','爰ｯ'][d]);
+        return String(val).replace(/[0-9]/g, d => ['০','১','২','৩','৪','৫','৬','৭','৮','৯'][d]);
     };
 
     // Helper to produce a 100% pure Bengali account/customer code with zero English characters
     const toBnCustomerCode = (cust) => {
-        if (!cust) return '爰ｦ爰ｦ爰ｦ爰ｧ';
+        if (!cust) return '০০০১';
         if (cust.id !== undefined && cust.id !== null) {
             return toBnDigits(String(cust.id).padStart(4, '0'));
         }
@@ -102,19 +102,19 @@ export default function Halkhata({
         if (digits) {
             return toBnDigits(digits.padStart(4, '0'));
         }
-        return toBnDigits('爰ｧ');
+        return toBnDigits('১');
     };
 
     const formatAddressBn = (addr) => {
         if (!addr || addr === 'null' || addr === 'undefined' || addr === '123 Main Street' || addr === 'Main Street' || addr === '123 Main St') {
-            return '爬ｬ爬ｾ爬ｯ爬ｼ爬､爰≒ｦｲ 爬ｮ爰金ｦ歩ｦｾ爬ｰ爬ｰ爬ｮ 爬ｮ爬ｾ爬ｰ爰財ｦ歩ｧ�ｦ�, 爬｢爬ｾ爬歩ｦｾ';
+            return 'বায়তুল মোকাররম মার্কেট, ঢাকা';
         }
         return addr;
     };
 
     const formatCustomerAddressBn = (addr) => {
-        if (!addr || addr === 'null' || addr === 'undefined' || addr === '窶�') {
-            return '爬ｸ爰財ｦ･爬ｾ爬ｨ爰爬ｯ爬ｼ 爬伶ｧ財ｦｰ爬ｾ爬ｹ爬�';
+        if (!addr || addr === 'null' || addr === 'undefined' || addr === '—') {
+            return 'স্থানীয় গ্রাহক';
         }
         return addr;
     };
@@ -127,39 +127,39 @@ export default function Halkhata({
             minimumFractionDigits: hasDec ? 2 : 0,
             maximumFractionDigits: 2
         });
-        return `爰ｳ ${toBnDigits(formatted)}`;
+        return `৳ ${toBnDigits(formatted)}`;
     };
 
     // Standard Currency Formatter for Register View (Rule #2)
     const fmtMoney = (val) => {
         const formatted = Number(val || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-        return isBn ? `爰ｳ ${toBnDigits(formatted)}` : `BDT ${formatted}`;
+        return isBn ? `৳ ${toBnDigits(formatted)}` : `BDT ${formatted}`;
     };
 
     // Bengali Date Formatter
     const getBengaliFormattedDate = (dateStr) => {
         const d = dateStr ? new Date(dateStr) : new Date();
         const monthsBn = [
-            '爬憫ｦｾ爬ｨ爰≒ｦｯ爬ｼ爬ｾ爬ｰ爬ｿ', '爬ｫ爰�ｦｬ爰財ｦｰ爰≒ｦｯ爬ｼ爬ｾ爬ｰ爬ｿ', '爬ｮ爬ｾ爬ｰ爰財ｦ�', '爬鐘ｦｪ爰財ｦｰ爬ｿ爬ｲ', '爬ｮ爰�', '爬憫ｧ≒ｦｨ',
-            '爬憫ｧ≒ｦｲ爬ｾ爬�', '爬�ｦ伶ｦｸ爰財ｦ�', '爬ｸ爰�ｦｪ爰財ｦ游ｧ�ｦｮ爰財ｦｬ爬ｰ', '爬�ｦ歩ｧ財ｦ游ｧ金ｦｬ爬ｰ', '爬ｨ爬ｭ爰�ｦｮ爰財ｦｬ爬ｰ', '爬｡爬ｿ爬ｸ爰�ｦｮ爰財ｦｬ爬ｰ'
+            'জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন',
+            'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'
         ];
         const day = toBnDigits(d.getDate());
         const month = monthsBn[d.getMonth()];
         const yr = toBnDigits(d.getFullYear());
-        return `${day}爬� ${month}, ${yr}`;
+        return `${day}ই ${month}, ${yr}`;
     };
 
     const formatBranchBn = (name) => {
-        if (!name || name === 'Main Branch' || name === 'Main') return '爬ｪ爰財ｦｰ爬ｧ爬ｾ爬ｨ 爬ｶ爬ｾ爬籾ｦｾ';
+        if (!name || name === 'Main Branch' || name === 'Main') return 'প্রধান শাখা';
         return name;
     };
 
     // Dynamic Card Fields State (Editable with real-time recalculation)
     const [cardData, setCardData] = useState({
-        shop_name: company?.name || '爬ｸ爰財ｦｬ爬ｰ爰財ｦ｣爬ｾ爬ｲ爬もｦ歩ｦｾ爬ｰ 爬憫ｧ≒ｦｯ爬ｼ爰�ｦｲ爬ｾ爬ｰ爰財ｦｸ',
-        shop_tagline: company?.tagline || '爬ｸ爰財ｦｬ爬ｰ爰財ｦ｣, 爬ｰ爰呉ｦｪ爰財ｦｯ 爬� 爬｡爬ｾ爬ｯ爬ｼ爬ｮ爬ｨ爰財ｦ｡ 爬�ｦｲ爬もｦ歩ｦｾ爬ｰ爰�ｦｰ 爬説ｦ､爬ｿ爬ｹ爰財ｦｯ爬ｬ爬ｾ爬ｹ爰 爬ｨ爬ｿ爬ｰ爰財ｦｭ爬ｰ爬ｯ爰金ｦ伶ｧ財ｦｯ 爬ｪ爰財ｦｰ爬､爬ｿ爬ｷ爰財ｦ�爬ｾ爬ｨ',
-        shop_address: company?.address || '爬ｬ爬ｾ爬ｯ爬ｼ爬､爰≒ｦｲ 爬ｮ爰金ｦ歩ｦｾ爬ｰ爬ｰ爬ｮ 爬ｮ爬ｾ爬ｰ爰財ｦ歩ｧ�ｦ�, 爬｢爬ｾ爬歩ｦｾ',
-        shop_phone: company?.phone || '+爰ｮ爰ｮ爰ｦ 爰ｧ爰ｭ爰ｦ爰ｦ-爰ｦ爰ｦ爰ｦ爰ｦ爰ｦ爰ｦ',
+        shop_name: company?.name || 'স্বর্ণালংকার জুয়েলার্স',
+        shop_tagline: company?.tagline || 'স্বর্ণ, রৌপ্য ও ডায়মন্ড অলংকারের ঐতিহ্যবাহী নির্ভরযোগ্য প্রতিষ্ঠান',
+        shop_address: company?.address || 'বায়তুল মোকাররম মার্কেট, ঢাকা',
+        shop_phone: company?.phone || '+৮৮০ ১৭০০-০০০০০০',
         shop_facebook: company?.facebook || '',
         customer_name: '',
         customer_phone: '',
@@ -170,9 +170,9 @@ export default function Halkhata({
         other_charges: 0,
         current_deposit: 0,
         other_payment: 0,
-        greeting: '爬ｨ爬､爰≒ｦｨ 爬ｬ爬巵ｦｰ爰�ｦｰ 爬ｶ爰≒ｦｭ爰�ｦ壟ｧ財ｦ巵ｦｾ 爬� 爬�ｦｭ爬ｿ爬ｨ爬ｨ爰財ｦｦ爬ｨ爭､ 爬�ｦｪ爬ｨ爬ｾ爬ｰ 爬ｬ爬ｿ爬ｶ爰財ｦｬ爬ｾ爬ｸ 爬� 爬ｭ爬ｾ爬ｲ爰金ｦｬ爬ｾ爬ｸ爬ｾ爬� 爬�ｦｮ爬ｾ爬ｦ爰�ｦｰ 爬ｪ爬･爬壟ｦｲ爬ｾ爬ｰ 爬ｪ爰財ｦｰ爰�ｦｰ爬｣爬ｾ爭､',
-        event_date: `爰ｧ爬ｲ爬ｾ 爬ｬ爰謂ｦｶ爬ｾ爬�, ${toBnDigits(Number(year) - 593)} 爬ｬ爬吭ｧ財ｦ伶ｦｾ爬ｬ爰財ｦｦ (爰ｧ爰ｫ爬� 爬鐘ｦｪ爰財ｦｰ爬ｿ爬ｲ, ${toBnDigits(year)})`,
-        event_time: '爬ｸ爬歩ｦｾ爬ｲ 爰ｯ:爰ｦ爰ｦ 爬倨ｦ游ｦｿ爬歩ｦｾ 爬ｹ爬�ｦ､爰� 爬ｰ爬ｾ爬､ 爰ｯ:爰ｦ爰ｦ 爬倨ｦ游ｦｿ爬歩ｦｾ 爬ｪ爬ｰ爰財ｦｯ爬ｨ爰財ｦ､',
+        greeting: 'নতুন বছরের শুভেচ্ছা ও অভিনন্দন। আপনার বিশ্বাস ও ভালোবাসাই আমাদের পথচলার প্রেরণা।',
+        event_date: `১লা বৈশাখ, ${toBnDigits(Number(year) - 593)} বঙ্গাব্দ (১৫ই এপ্রিল, ${toBnDigits(year)})`,
+        event_time: 'সকাল ৯:০০ ঘটিকা হতে রাত ৯:০০ ঘটিকা পর্যন্ত',
     });
 
     useFilter(route('reports.halkhata'), {
@@ -192,12 +192,12 @@ export default function Halkhata({
     const openSlipModal = (cust) => {
         setSelectedCustomer(cust);
         setCardData({
-            shop_name: company?.name || '爬ｸ爰財ｦｬ爬ｰ爰財ｦ｣爬ｾ爬ｲ爬もｦ歩ｦｾ爬ｰ 爬憫ｧ≒ｦｯ爬ｼ爰�ｦｲ爬ｾ爬ｰ爰財ｦｸ',
-            shop_tagline: company?.tagline || '爬ｸ爰財ｦｬ爬ｰ爰財ｦ｣, 爬ｰ爰呉ｦｪ爰財ｦｯ 爬� 爬｡爬ｾ爬ｯ爬ｼ爬ｮ爬ｨ爰財ｦ｡ 爬�ｦｲ爬もｦ歩ｦｾ爬ｰ爰�ｦｰ 爬説ｦ､爬ｿ爬ｹ爰財ｦｯ爬ｬ爬ｾ爬ｹ爰 爬ｨ爬ｿ爬ｰ爰財ｦｭ爬ｰ爬ｯ爰金ｦ伶ｧ財ｦｯ 爬ｪ爰財ｦｰ爬､爬ｿ爬ｷ爰財ｦ�爬ｾ爬ｨ',
+            shop_name: company?.name || 'স্বর্ণালংকার জুয়েলার্স',
+            shop_tagline: company?.tagline || 'স্বর্ণ, রৌপ্য ও ডায়মন্ড অলংকারের ঐতিহ্যবাহী নির্ভরযোগ্য প্রতিষ্ঠান',
             shop_address: formatAddressBn(cust?.branch_address || company?.address),
-            shop_phone: cust?.branch_phone || company?.phone || '+爰ｮ爰ｮ爰ｦ 爰ｧ爰ｭ爰ｦ爰ｦ-爰ｦ爰ｦ爰ｦ爰ｦ爰ｦ爰ｦ',
+            shop_phone: cust?.branch_phone || company?.phone || '+৮৮০ ১৭০০-০০০০০০',
             shop_facebook: company?.facebook || '',
-            customer_name: cust?.name || '爬ｸ爬ｮ爰財ｦｮ爬ｾ爬ｨ爬ｿ爬､ 爬伶ｧ財ｦｰ爬ｾ爬ｹ爬�',
+            customer_name: cust?.name || 'সম্মানিত গ্রাহক',
             customer_phone: cust?.phone || '',
             customer_address: formatCustomerAddressBn(cust?.address),
             account_date: getBengaliFormattedDate(),
@@ -206,9 +206,9 @@ export default function Halkhata({
             other_charges: 0,
             current_deposit: Number(cust?.period_payments || 0),
             other_payment: 0,
-            greeting: '爬ｨ爬､爰≒ｦｨ 爬ｬ爬巵ｦｰ爰�ｦｰ 爬ｶ爰≒ｦｭ爰�ｦ壟ｧ財ｦ巵ｦｾ 爬� 爬�ｦｭ爬ｿ爬ｨ爬ｨ爰財ｦｦ爬ｨ爭､ 爬�ｦｪ爬ｨ爬ｾ爬ｰ 爬ｬ爬ｿ爬ｶ爰財ｦｬ爬ｾ爬ｸ 爬� 爬ｭ爬ｾ爬ｲ爰金ｦｬ爬ｾ爬ｸ爬ｾ爬� 爬�ｦｮ爬ｾ爬ｦ爰�ｦｰ 爬ｪ爬･爬壟ｦｲ爬ｾ爬ｰ 爬ｪ爰財ｦｰ爰�ｦｰ爬｣爬ｾ爭､',
-            event_date: `爰ｧ爬ｲ爬ｾ 爬ｬ爰謂ｦｶ爬ｾ爬�, ${toBnDigits(Number(year) - 593)} 爬ｬ爬吭ｧ財ｦ伶ｦｾ爬ｬ爰財ｦｦ (爰ｧ爰ｫ爬� 爬鐘ｦｪ爰財ｦｰ爬ｿ爬ｲ, ${toBnDigits(year)})`,
-            event_time: '爬ｸ爬歩ｦｾ爬ｲ 爰ｯ:爰ｦ爰ｦ 爬倨ｦ游ｦｿ爬歩ｦｾ 爬ｹ爬�ｦ､爰� 爬ｰ爬ｾ爬､ 爰ｯ:爰ｦ爰ｦ 爬倨ｦ游ｦｿ爬歩ｦｾ 爬ｪ爬ｰ爰財ｦｯ爬ｨ爰財ｦ､',
+            greeting: 'নতুন বছরের শুভেচ্ছা ও অভিনন্দন। আপনার বিশ্বাস ও ভালোবাসাই আমাদের পথচলার প্রেরণা।',
+            event_date: `১লা বৈশাখ, ${toBnDigits(Number(year) - 593)} বঙ্গাব্দ (১৫ই এপ্রিল, ${toBnDigits(year)})`,
+            event_time: 'সকাল ৯:০০ ঘটিকা হতে রাত ৯:০০ ঘটিকা পর্যন্ত',
         });
         setSlipModalOpen(true);
     };
@@ -247,10 +247,10 @@ export default function Halkhata({
 
     // Auspicious Inscriptions
     const auspiciousMap = {
-        elahi: '爭､爭､ 爬鐘ｦｲ爬ｾ爬ｹ爰 爬ｭ爬ｰ爬ｸ爬ｾ 爭､爭､',
-        bismillah: '爭､爭､ 爬ｬ爬ｿ爬ｸ爬ｮ爬ｿ爬ｲ爰財ｦｲ爬ｾ爬ｹ爬ｿ爬ｰ 爬ｰ爬ｾ爬ｹ爬ｮ爬ｾ爬ｨ爬ｿ爬ｰ 爬ｰ爬ｾ爬ｹ爰爬ｮ 爭､爭､',
-        ganesh: '爭､爭､ 爬ｶ爰財ｦｰ爰 爬ｶ爰財ｦｰ爰 爬伶ｦ｣爰�ｦｶ爬ｾ爬ｯ爬ｼ 爬ｨ爬ｮ爬� 爭､爭､',
-        shubho: '爭､爭､ 爬ｶ爰≒ｦｭ 爬ｨ爬ｬ爬ｬ爬ｰ爰財ｦｷ 爬� 爬ｶ爰≒ｦｭ 爬ｹ爬ｾ爬ｲ爬籾ｦｾ爬､爬ｾ 爭､爭､'
+        elahi: '।। এলাহী ভরসা ।।',
+        bismillah: '।। বিসমিল্লাহির রাহমানির রাহীম ।।',
+        ganesh: '।। শ্রী শ্রী গণেশায় নমঃ ।।',
+        shubho: '।। শুভ নববর্ষ ও শুভ হালখাতা ।।'
     };
 
     return (
@@ -262,12 +262,12 @@ export default function Halkhata({
                             <BookMarked className="w-6 h-6" style={{ color: 'rgb(177, 118, 51)' }} />
                             <span>{t('halkhata') || 'Halkhata'}</span>
                             <span className="text-xs bg-amber-100 text-amber-900 border border-amber-300 px-2.5 py-0.5 rounded-full font-bold ml-1">
-                                {isBn ? `${toBnDigits(year)} 爬ｸ爬ｾ爬ｲ` : `Year ${year}`}
+                                {isBn ? `${toBnDigits(year)} সাল` : `Year ${year}`}
                             </span>
                         </h2>
                         <p className="text-xs text-gray-500 mt-0.5">
                             {isBn 
-                                ? '爬ｬ爬ｾ爬ｰ爰財ｦｷ爬ｿ爬� 爬ｶ爰≒ｦｭ 爬ｹ爬ｾ爬ｲ爬籾ｦｾ爬､爬ｾ 爬籾ｦ､爬ｿ爬ｯ爬ｼ爬ｾ爬ｨ, 爬ｦ爰�ｦｨ爬ｾ-爬ｪ爬ｾ爬内ｦｨ爬ｾ 爬ｨ爬ｿ爬ｷ爰財ｦｪ爬､爰財ｦ､爬ｿ 爬� 爬説ｦ､爬ｿ爬ｹ爰財ｦｯ爬ｬ爬ｾ爬ｹ爰 爬�ｦｮ爬ｨ爰財ｦ､爰財ｦｰ爬｣ 爬ｰ爰�ｦ憫ｦｿ爬ｸ爰財ｦ游ｦｾ爬ｰ' 
+                                ? 'বার্ষিক শুভ হালখাতা খতিয়ান, দেনা-পাওনা নিষ্পত্তি ও ঐতিহ্যবাহী আমন্ত্রণ রেজিস্টার' 
                                 : 'Annual Halkhata financial ledger, customer balance settlement & invitation register'}
                         </p>
                     </div>
@@ -279,7 +279,7 @@ export default function Halkhata({
                             className="px-3.5 py-2 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer shadow-2xs"
                         >
                             <Layers className="w-4 h-4 text-amber-700" />
-                            <span>{isBn ? '爬鐘ｦ歩ｦｸ爬ｾ爬･爰� 爬歩ｦｾ爬ｰ爰財ｦ｡ 爬ｪ爰財ｦｰ爬ｿ爬ｨ爰財ｦ�' : 'Batch Print Cards'}</span>
+                            <span>{isBn ? 'একসাথে কার্ড প্রিন্ট' : 'Batch Print Cards'}</span>
                         </button>
                         <button
                             type="button"
@@ -288,7 +288,7 @@ export default function Halkhata({
                             style={{ backgroundColor: 'rgb(177, 118, 51)' }}
                         >
                             <Printer className="w-4 h-4" />
-                            <span>{t('printRegister') || (isBn ? '爬ｰ爰�ｦ憫ｦｿ爬ｸ爰財ｦ游ｦｾ爬ｰ 爬ｪ爰財ｦｰ爬ｿ爬ｨ爰財ｦ�' : 'Print Register')}</span>
+                            <span>{t('printRegister') || (isBn ? 'রেজিস্টার প্রিন্ট' : 'Print Register')}</span>
                         </button>
                     </div>
                 </div>
@@ -370,16 +370,16 @@ export default function Halkhata({
             <div className="hidden print:block mb-6 border-b-2 border-amber-800 pb-3">
                 <div className="flex justify-between items-start">
                     <div>
-                        <h1 className="text-2xl font-black text-gray-900">{cardData.shop_name || company?.name || '爬ｸ爰財ｦｬ爬ｰ爰財ｦ｣爬ｾ爬ｲ爬もｦ歩ｦｾ爬ｰ 爬憫ｧ≒ｦｯ爬ｼ爰�ｦｲ爬ｾ爬ｰ爰財ｦｸ'}</h1>
-                        <p className="text-xs text-gray-600">{company?.tagline || '爬ｸ爰財ｦｬ爬ｰ爰財ｦ｣, 爬ｰ爰呉ｦｪ爰財ｦｯ 爬� 爬｡爬ｾ爬ｯ爬ｼ爬ｮ爬ｨ爰財ｦ｡ 爬�ｦｲ爬もｦ歩ｦｾ爬ｰ爰�ｦｰ 爬ｬ爬ｿ爬ｶ爰財ｦｬ爬ｸ爰財ｦ､ 爬ｪ爰財ｦｰ爬､爬ｿ爬ｷ爰財ｦ�爬ｾ爬ｨ'}</p>
-                        <p className="text-xs text-gray-500">{company?.address || '爬｢爬ｾ爬歩ｦｾ, 爬ｬ爬ｾ爬もｦｲ爬ｾ爬ｦ爰�ｦｶ'} | 爬ｫ爰金ｦｨ: {toBnDigits(company?.phone || '')}</p>
+                        <h1 className="text-2xl font-black text-gray-900">{cardData.shop_name || company?.name || 'স্বর্ণালংকার জুয়েলার্স'}</h1>
+                        <p className="text-xs text-gray-600">{company?.tagline || 'স্বর্ণ, রৌপ্য ও ডায়মন্ড অলংকারের বিশ্বস্ত প্রতিষ্ঠান'}</p>
+                        <p className="text-xs text-gray-500">{company?.address || 'ঢাকা, বাংলাদেশ'} | ফোন: {toBnDigits(company?.phone || '')}</p>
                         <h2 className="text-sm font-bold text-amber-900 mt-2 uppercase tracking-wide">
-                            {isBn ? `爬ｬ爬ｾ爬ｰ爰財ｦｷ爬ｿ爬� 爬ｶ爰≒ｦｭ 爬ｹ爬ｾ爬ｲ爬籾ｦｾ爬､爬ｾ 爬ｹ爬ｿ爬ｸ爬ｾ爬ｬ 爬ｰ爰�ｦ憫ｦｿ爬ｸ爰財ｦ游ｦｾ爬ｰ (${toBnDigits(year)} 爬ｸ爬ｾ爬ｲ)` : `Annual Halkhata Financial Register (${year})`}
+                            {isBn ? `বার্ষিক শুভ হালখাতা হিসাব রেজিস্টার (${toBnDigits(year)} সাল)` : `Annual Halkhata Financial Register (${year})`}
                         </h2>
                     </div>
                     <div className="text-right text-xs text-gray-700">
                         <p className="font-semibold">{t('date')}: {getBengaliFormattedDate()}</p>
-                        <p className="mt-1 font-bold text-rose-700">{isBn ? '爬ｮ爰金ｦ� 爬ｸ爬ｮ爬ｾ爬ｪ爬ｨ爰 爬ｦ爰�ｦｨ爬ｾ:' : 'Total Closing Due:'} {fmtMoney(summary.total_closing_due)}</p>
+                        <p className="mt-1 font-bold text-rose-700">{isBn ? 'মোট সমাপনী দেনা:' : 'Total Closing Due:'} {fmtMoney(summary.total_closing_due)}</p>
                     </div>
                 </div>
             </div>
@@ -389,7 +389,7 @@ export default function Halkhata({
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-3 items-end">
                     <div>
                         <label className="block text-[11px] font-bold text-gray-700 uppercase mb-1">
-                            {isBn ? '爬ｹ爬ｾ爬ｲ爬籾ｦｾ爬､爬ｾ爬ｰ 爬ｬ爬巵ｦｰ' : 'Halkhata Year'}
+                            {isBn ? 'হালখাতার বছর' : 'Halkhata Year'}
                         </label>
                         <select
                             value={year}
@@ -398,7 +398,7 @@ export default function Halkhata({
                         >
                             {availableYears.map(y => (
                                 <option key={y} value={y}>
-                                    {isBn ? `${toBnDigits(y)} 爬ｸ爬ｾ爬ｲ` : `Year ${y}`}
+                                    {isBn ? `${toBnDigits(y)} সাল` : `Year ${y}`}
                                 </option>
                             ))}
                         </select>
@@ -420,17 +420,17 @@ export default function Halkhata({
 
                     <div>
                         <label className="block text-[11px] font-bold text-gray-700 uppercase mb-1">
-                            {isBn ? '爬ｹ爬ｾ爬ｲ爬籾ｦｾ爬､爬ｾ 爬�ｦｬ爬ｸ爰財ｦ･爬ｾ' : 'Halkhata Status'}
+                            {isBn ? 'হালখাতা অবস্থা' : 'Halkhata Status'}
                         </label>
                         <select
                             value={status}
                             onChange={(e) => setStatus(e.target.value)}
                             className="w-full text-xs rounded-xl border-gray-300 focus:ring-amber-500 focus:border-amber-500"
                         >
-                            <option value="all">{isBn ? '爬ｸ爬歩ｦｲ 爬伶ｧ財ｦｰ爬ｾ爬ｹ爬� 爬ｹ爬ｿ爬ｸ爬ｾ爬ｬ' : 'All Accounts'}</option>
-                            <option value="with_due">{isBn ? '爬ｬ爬歩ｧ�ｦｯ爬ｼ爬ｾ 爬ｦ爰�ｦｨ爬ｾ爬ｦ爬ｾ爬ｰ (爬ｦ爰�ｦｨ爬ｾ 爬�ｦ巵ｧ�)' : 'With Outstanding Due'}</option>
-                            <option value="cleared">{isBn ? '爬ｪ爬ｰ爬ｿ爬ｶ爰金ｦｧ爬ｿ爬､ / 爬ｶ爰もｦｨ爰財ｦｯ 爬ｦ爰�ｦｨ爬ｾ' : 'Settled / Cleared'}</option>
-                            <option value="high_due">{isBn ? '爬霞ｦ壟ｧ財ｦ� 爬ｬ爬歩ｧ�ｦｯ爬ｼ爬ｾ (> 爰ｧ爰ｦ,爰ｦ爰ｦ爰ｦ 爬游ｦｾ爬歩ｦｾ)' : 'High Due (> BDT 10k)'}</option>
+                            <option value="all">{isBn ? 'সকল গ্রাহক হিসাব' : 'All Accounts'}</option>
+                            <option value="with_due">{isBn ? 'বকেয়া দেনাদার (দেনা আছে)' : 'With Outstanding Due'}</option>
+                            <option value="cleared">{isBn ? 'পরিশোধিত / শূন্য দেনা' : 'Settled / Cleared'}</option>
+                            <option value="high_due">{isBn ? 'উচ্চ বকেয়া (> ১০,০০০ টাকা)' : 'High Due (> BDT 10k)'}</option>
                         </select>
                     </div>
 
@@ -441,7 +441,7 @@ export default function Halkhata({
                                 type="text"
                                 value={search}
                                 onChange={(e) => setSearch(e.target.value)}
-                                placeholder={isBn ? '爬ｨ爬ｾ爬ｮ, 爬歩ｧ金ｦ｡ 爬ｬ爬ｾ 爬ｮ爰金ｦｬ爬ｾ爬�ｦｲ...' : 'Name, code, phone...'}
+                                placeholder={isBn ? 'নাম, কোড বা মোবাইল...' : 'Name, code, phone...'}
                                 className="w-full text-xs rounded-xl border-gray-300 pl-8 focus:ring-amber-500 focus:border-amber-500"
                             />
                             <Search className="w-3.5 h-3.5 text-gray-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
@@ -456,7 +456,7 @@ export default function Halkhata({
                             className="p-2.5 text-gray-500 hover:text-gray-800 bg-gray-100 hover:bg-gray-200 rounded-xl transition cursor-pointer flex items-center justify-center gap-1.5 w-full text-xs font-semibold"
                         >
                             <RotateCcw className="w-3.5 h-3.5" />
-                            <span>{t('reset') || (isBn ? '爬ｰ爬ｿ爬ｸ爰�ｦ�' : 'Reset')}</span>
+                            <span>{t('reset') || (isBn ? 'রিসেট' : 'Reset')}</span>
                         </button>
                     </div>
                 </div>
@@ -465,33 +465,33 @@ export default function Halkhata({
             {/* Halkhata Summary KPI Cards */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-6">
                 <div className="bg-white border border-gray-100 p-4 rounded-2xl shadow-sm">
-                    <p className="text-xs font-bold text-gray-500 uppercase">{isBn ? '爬ｮ爰金ｦ� 爬伶ｧ財ｦｰ爬ｾ爬ｹ爬�' : 'Total Accounts'}</p>
+                    <p className="text-xs font-bold text-gray-500 uppercase">{isBn ? 'মোট গ্রাহক' : 'Total Accounts'}</p>
                     <p className="text-2xl font-black text-gray-900 mt-1">{toBnDigits(summary.total_customers || 0)}</p>
-                    <p className="text-[11px] text-gray-400 mt-0.5">{isBn ? '爬､爬ｾ爬ｲ爬ｿ爬歩ｦｾ爬ｯ爬ｼ 爬�ｦｨ爰財ｦ､爬ｰ爰財ｦｭ爰≒ｦ歩ｧ財ｦ､ 爬伶ｧ財ｦｰ爬ｾ爬ｹ爬�' : 'Total registered accounts'}</p>
+                    <p className="text-[11px] text-gray-400 mt-0.5">{isBn ? 'তালিকায় অন্তর্ভুক্ত গ্রাহক' : 'Total registered accounts'}</p>
                 </div>
 
                 <div className="bg-white border border-gray-100 p-4 rounded-2xl shadow-sm">
-                    <p className="text-xs font-bold text-amber-700 uppercase">{isBn ? '爬ｪ爰もｦｰ爰財ｦｬ爰�ｦｰ 爬ｬ爬ｾ爬歩ｦｿ (爬憫ｧ�ｦｰ)' : 'Opening Due'}</p>
+                    <p className="text-xs font-bold text-amber-700 uppercase">{isBn ? 'পূর্বের বাকি (জের)' : 'Opening Due'}</p>
                     <p className="text-2xl font-black text-amber-900 mt-1">{fmtMoney(summary.total_opening_due)}</p>
-                    <p className="text-[11px] text-gray-400 mt-0.5">{isBn ? '爬ｬ爬ｿ爬伶ｦ､ 爬ｬ爬巵ｦｰ爰�ｦｰ 爬憫ｧ�ｦｰ' : 'Carried over balance'}</p>
+                    <p className="text-[11px] text-gray-400 mt-0.5">{isBn ? 'বিগত বছরের জের' : 'Carried over balance'}</p>
                 </div>
 
                 <div className="bg-white border border-gray-100 p-4 rounded-2xl shadow-sm">
-                    <p className="text-xs font-bold text-gray-600 uppercase">{isBn ? '爬ｨ爬､爰≒ｦｨ 爬�ｦｲ爬もｦ歩ｦｾ爬ｰ 爬ｬ爬ｿ爬歩ｧ財ｦｰ爬ｯ爬ｼ' : 'Period Sales'}</p>
+                    <p className="text-xs font-bold text-gray-600 uppercase">{isBn ? 'নতুন অলংকার বিক্রয়' : 'Period Sales'}</p>
                     <p className="text-2xl font-black text-gray-900 mt-1">{fmtMoney(summary.total_period_sales)}</p>
-                    <p className="text-[11px] text-gray-400 mt-0.5">{isBn ? '爬ｹ爬ｾ爬ｲ爬籾ｦｾ爬､爬ｾ 爬ｬ爬巵ｦｰ爰� 爬ｪ爬｣爰財ｦｯ 爬ｬ爬ｿ爬歩ｧ財ｦｰ爬ｯ爬ｼ' : 'Purchases during year'}</p>
+                    <p className="text-[11px] text-gray-400 mt-0.5">{isBn ? 'হালখাতা বছরের পণ্য বিক্রয়' : 'Purchases during year'}</p>
                 </div>
 
                 <div className="bg-white border border-gray-100 p-4 rounded-2xl shadow-sm">
-                    <p className="text-xs font-bold text-emerald-600 uppercase">{isBn ? '爬ｮ爰金ｦ� 爬憫ｦｮ爬ｾ / 爬�ｦｦ爬ｾ爬ｯ爬ｼ' : 'Total Collected'}</p>
+                    <p className="text-xs font-bold text-emerald-600 uppercase">{isBn ? 'মোট জমা / আদায়' : 'Total Collected'}</p>
                     <p className="text-2xl font-black text-emerald-600 mt-1">{fmtMoney(summary.total_period_collections)}</p>
-                    <p className="text-[11px] text-gray-400 mt-0.5">{isBn ? '爬ｪ爬ｰ爬ｿ爬ｶ爰金ｦｧ 爬� 爬憫ｦｮ爬ｾ 爬ｸ爬ｮ爰財ｦｪ爬ｨ爰財ｦｨ' : 'Payments received'}</p>
+                    <p className="text-[11px] text-gray-400 mt-0.5">{isBn ? 'পরিশোধ ও জমা সম্পন্ন' : 'Payments received'}</p>
                 </div>
 
                 <div className="bg-white border border-rose-100 p-4 rounded-2xl shadow-sm">
-                    <p className="text-xs font-bold text-rose-500 uppercase">{isBn ? '爬ｸ爬ｮ爬ｾ爬ｪ爬ｨ爰 爬ｦ爰�ｦｨ爬ｾ' : 'Net Closing Due'}</p>
+                    <p className="text-xs font-bold text-rose-500 uppercase">{isBn ? 'সমাপনী দেনা' : 'Net Closing Due'}</p>
                     <p className="text-2xl font-black text-rose-600 mt-1">{fmtMoney(summary.total_closing_due)}</p>
-                    <p className="text-[11px] text-gray-400 mt-0.5">{isBn ? '爬ｬ爬ｰ爰財ｦ､爬ｮ爬ｾ爬ｨ 爬ｬ爬歩ｧ�ｦｯ爬ｼ爬ｾ 爬ｬ爬ｾ爬歩ｦｿ 爬憫ｧ�ｦｰ' : 'Net outstanding balance'}</p>
+                    <p className="text-[11px] text-gray-400 mt-0.5">{isBn ? 'বর্তমান বকেয়া বাকি জের' : 'Net outstanding balance'}</p>
                 </div>
             </div>
 
@@ -500,10 +500,10 @@ export default function Halkhata({
                 <div className="flex items-center justify-between mb-3 px-1">
                     <div>
                         <h3 className="text-sm font-bold text-gray-900 flex items-center gap-2">
-                            <span>{isBn ? '爬ｹ爬ｾ爬ｲ爬籾ｦｾ爬､爬ｾ 爬籾ｦ､爬ｿ爬ｯ爬ｼ爬ｾ爬ｨ 爬籾ｦｾ爬､爬ｾ' : 'Halkhata Ledger Book'}</span>
+                            <span>{isBn ? 'হালখাতা খতিয়ান খাতা' : 'Halkhata Ledger Book'}</span>
                             <span className="text-[11px] bg-amber-50 text-amber-800 border border-amber-200 px-2 py-0.5 rounded-full font-medium">
                                 {isBn 
-                                    ? `爬ｬ爬歩ｧ�ｦｯ爬ｼ爬ｾ 爬ｦ爰�ｦｨ爬ｾ爬ｦ爬ｾ爬ｰ: ${toBnDigits(summary.customers_with_due || 0)} 爬憫ｦｨ | 爬ｪ爬ｰ爬ｿ爬ｶ爰金ｦｧ爬ｿ爬､: ${toBnDigits(summary.customers_cleared || 0)} 爬憫ｦｨ` 
+                                    ? `বকেয়া দেনাদার: ${toBnDigits(summary.customers_with_due || 0)} জন | পরিশোধিত: ${toBnDigits(summary.customers_cleared || 0)} জন` 
                                     : `With Due: ${summary.customers_with_due || 0} | Cleared: ${summary.customers_cleared || 0}`}
                             </span>
                         </h3>
@@ -515,14 +515,14 @@ export default function Halkhata({
                     <table className="w-full text-left text-xs border-collapse">
                         <thead>
                             <tr style={{ backgroundColor: 'rgb(177, 118, 51)' }} className="text-white">
-                                <th className="px-3.5 py-3 text-[11px] font-bold uppercase whitespace-nowrap">{t('sl') || (isBn ? '爬歩ｧ財ｦｰ爬ｮ爬ｿ爬�' : 'SL')}</th>
-                                <th className="px-3.5 py-3 text-[11px] font-bold uppercase whitespace-nowrap">{isBn ? '爬ｹ爬ｿ爬ｸ爬ｾ爬ｬ 爬歩ｧ金ｦ｡' : 'Code'}</th>
+                                <th className="px-3.5 py-3 text-[11px] font-bold uppercase whitespace-nowrap">{t('sl') || (isBn ? 'ক্রমিক' : 'SL')}</th>
+                                <th className="px-3.5 py-3 text-[11px] font-bold uppercase whitespace-nowrap">{isBn ? 'হিসাব কোড' : 'Code'}</th>
                                 <th className="px-3.5 py-3 text-[11px] font-bold uppercase whitespace-nowrap">{t('customer')}</th>
                                 <th className="px-3.5 py-3 text-[11px] font-bold uppercase whitespace-nowrap">{t('branch')}</th>
-                                <th className="px-3.5 py-3 text-[11px] font-bold uppercase whitespace-nowrap text-right">{isBn ? '爬ｪ爰もｦｰ爰財ｦｬ爰�ｦｰ 爬憫ｧ�ｦｰ' : 'Opening Due'}</th>
-                                <th className="px-3.5 py-3 text-[11px] font-bold uppercase whitespace-nowrap text-right">{isBn ? '爬ｨ爬､爰≒ｦｨ 爬ｬ爬ｿ爬歩ｧ財ｦｰ爬ｯ爬ｼ (+)' : 'New Sales (+)'}</th>
-                                <th className="px-3.5 py-3 text-[11px] font-bold uppercase whitespace-nowrap text-right">{isBn ? '爬ｮ爰金ｦ� 爬憫ｦｮ爬ｾ (-)' : 'Payments (-)'}</th>
-                                <th className="px-3.5 py-3 text-[11px] font-bold uppercase whitespace-nowrap text-right text-white">{isBn ? '爬ｹ爬ｾ爬ｲ爬籾ｦｾ爬､爬ｾ 爬ｦ爰�ｦｨ爬ｾ' : 'Closing Due'}</th>
+                                <th className="px-3.5 py-3 text-[11px] font-bold uppercase whitespace-nowrap text-right">{isBn ? 'পূর্বের জের' : 'Opening Due'}</th>
+                                <th className="px-3.5 py-3 text-[11px] font-bold uppercase whitespace-nowrap text-right">{isBn ? 'নতুন বিক্রয় (+)' : 'New Sales (+)'}</th>
+                                <th className="px-3.5 py-3 text-[11px] font-bold uppercase whitespace-nowrap text-right">{isBn ? 'মোট জমা (-)' : 'Payments (-)'}</th>
+                                <th className="px-3.5 py-3 text-[11px] font-bold uppercase whitespace-nowrap text-right text-white">{isBn ? 'হালখাতা দেনা' : 'Closing Due'}</th>
                                 <th className="px-3.5 py-3 text-[11px] font-bold uppercase whitespace-nowrap text-center">{t('status')}</th>
                                 <th className="px-3.5 py-3 text-[11px] font-bold uppercase whitespace-nowrap text-right print:hidden">{t('actions')}</th>
                             </tr>
@@ -562,7 +562,7 @@ export default function Halkhata({
                                                     ? 'bg-rose-100 text-rose-800 border border-rose-200' 
                                                     : 'bg-emerald-100 text-emerald-800 border border-emerald-200'
                                             }`}>
-                                                {c.has_due ? (isBn ? '爬ｬ爬歩ｧ�ｦｯ爬ｼ爬ｾ 爬�ｦ巵ｧ�' : 'Has Due') : (isBn ? '爬ｪ爬ｰ爬ｿ爬ｶ爰金ｦｧ爬ｿ爬､' : 'Cleared')}
+                                                {c.has_due ? (isBn ? 'বকেয়া আছে' : 'Has Due') : (isBn ? 'পরিশোধিত' : 'Cleared')}
                                             </span>
                                         </td>
                                         <td className="px-3.5 py-2.5 text-right whitespace-nowrap print:hidden">
@@ -588,7 +588,7 @@ export default function Halkhata({
                                                         className="block w-full px-4 py-2 text-start text-sm leading-5 text-amber-900 hover:bg-amber-50 focus:outline-none flex items-center cursor-pointer font-semibold"
                                                     >
                                                         <Gift className="w-3.5 h-3.5 mr-2 text-amber-700" />
-                                                        {isBn ? '爬ｹ爬ｾ爬ｲ爬籾ｦｾ爬､爬ｾ 爬歩ｦｾ爬ｰ爰財ｦ｡' : 'Halkhata Card'}
+                                                        {isBn ? 'হালখাতা কার্ড' : 'Halkhata Card'}
                                                     </button>
                                                     <button
                                                         type="button"
@@ -599,7 +599,7 @@ export default function Halkhata({
                                                         className="block w-full px-4 py-2 text-start text-sm leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none flex items-center cursor-pointer"
                                                     >
                                                         <BookOpen className="w-3.5 h-3.5 mr-2 text-gray-400" />
-                                                        {isBn ? '爬伶ｧ財ｦｰ爬ｾ爬ｹ爬� 爬籾ｦ､爬ｿ爬ｯ爬ｼ爬ｾ爬ｨ' : 'Customer Ledger'}
+                                                        {isBn ? 'গ্রাহক খতিয়ান' : 'Customer Ledger'}
                                                     </button>
                                                     {c.has_due && (
                                                         <button
@@ -611,7 +611,7 @@ export default function Halkhata({
                                                             className="block w-full px-4 py-2 text-start text-sm leading-5 text-emerald-700 hover:bg-emerald-50 focus:outline-none flex items-center cursor-pointer font-semibold"
                                                         >
                                                             <CreditCard className="w-3.5 h-3.5 mr-2 text-emerald-600" />
-                                                            {isBn ? '爬ｬ爬歩ｧ�ｦｯ爬ｼ爬ｾ 爬憫ｦｮ爬ｾ 爬ｨ爬ｿ爬ｨ' : 'Collect Due'}
+                                                            {isBn ? 'বকেয়া জমা নিন' : 'Collect Due'}
                                                         </button>
                                                     )}
                                                 </Dropdown.Content>
@@ -623,7 +623,7 @@ export default function Halkhata({
                             ) : (
                                 <tr>
                                     <td colSpan="10" className="p-12 text-center text-gray-400">
-                                        {isBn ? '爬歩ｧ金ｦｨ爰� 爬伶ｧ財ｦｰ爬ｾ爬ｹ爬歩ｧ�ｦｰ 爬ｹ爬ｾ爬ｲ爬籾ｦｾ爬､爬ｾ 爬､爬･爰財ｦｯ 爬ｪ爬ｾ爬内ｦｯ爬ｼ爬ｾ 爬ｯ爬ｾ爬ｯ爬ｼ爬ｨ爬ｿ爭､' : 'No customer records found.'}
+                                        {isBn ? 'কোনো গ্রাহকের হালখাতা তথ্য পাওয়া যায়নি।' : 'No customer records found.'}
                                     </td>
                                 </tr>
                             )}
@@ -655,16 +655,16 @@ export default function Halkhata({
                             <div className="flex items-center justify-between">
                                 <div className="flex items-center gap-2.5">
                                     <div className="w-8 h-8 rounded-xl bg-amber-800 text-white flex items-center justify-center font-serif font-black shadow-xs">
-                                        হ
+                                        ?
                                     </div>
                                     <div>
                                         <h3 className="font-bold text-gray-900 text-sm flex items-center gap-2">
-                                            <span>{isBn ? 'হালখাতা কার্ড প্রিভিউ ও কাস্টমাইজার' : 'Halkhata Card Preview & Customizer'}</span>
+                                            <span>{isBn ? '??????? ????? ??????? ? ???????????' : 'Halkhata Card Preview & Customizer'}</span>
                                             <span className="text-[11px] px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold border border-amber-300">
                                                 {cardData.customer_name}
                                             </span>
                                         </h3>
-                                        <p className="text-[10px] text-gray-500">{isBn ? 'স্বর্ণালঙ্কার ব্যবসায়ী হালখাতা আমন্ত্রণী হিসাব কার্ড' : 'Jewelry Merchant Halkhata Invitation & Account Card'}</p>
+                                        <p className="text-[10px] text-gray-500">{isBn ? '????????????? ???????? ??????? ????????? ????? ?????' : 'Jewelry Merchant Halkhata Invitation & Account Card'}</p>
                                     </div>
                                 </div>
 
@@ -679,7 +679,7 @@ export default function Halkhata({
                                         }`}
                                     >
                                         <Sliders className="w-3.5 h-3.5" />
-                                        <span>{showCustomizer ? (isBn ? 'কাস্টমাইজার লুকান' : 'Hide Customizer') : (isBn ? 'কার্ড এডিট/কাস্টমাইজ' : 'Edit Card Data')}</span>
+                                        <span>{showCustomizer ? (isBn ? '??????????? ?????' : 'Hide Customizer') : (isBn ? '????? ????/?????????' : 'Edit Card Data')}</span>
                                     </button>
                                     <button
                                         type="button"
@@ -695,7 +695,7 @@ export default function Halkhata({
                             {showCustomizer && (
                                 <div className="p-3 bg-white rounded-2xl border border-amber-300 shadow-inner grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2.5 text-xs">
                                     <div>
-                                        <label className="block text-[10px] font-bold text-gray-600 mb-0.5">爬ｪ爰財ｦｰ爬､爬ｿ爬ｷ爰財ｦ�爬ｾ爬ｨ爰�ｦｰ 爬ｨ爬ｾ爬ｮ:</label>
+                                        <label className="block text-[10px] font-bold text-gray-600 mb-0.5">প্রতিষ্ঠানের নাম:</label>
                                         <input 
                                             type="text" 
                                             value={cardData.shop_name}
@@ -704,7 +704,7 @@ export default function Halkhata({
                                         />
                                     </div>
                                     <div>
-                                        <label className="block text-[10px] font-bold text-gray-600 mb-0.5">爬伶ｧ財ｦｰ爬ｾ爬ｹ爬歩ｧ�ｦｰ 爬ｨ爬ｾ爬ｮ:</label>
+                                        <label className="block text-[10px] font-bold text-gray-600 mb-0.5">গ্রাহকের নাম:</label>
                                         <input 
                                             type="text" 
                                             value={cardData.customer_name}
@@ -713,7 +713,7 @@ export default function Halkhata({
                                         />
                                     </div>
                                     <div>
-                                        <label className="block text-[10px] font-bold text-gray-600 mb-0.5">爬ｮ爰金ｦｬ爬ｾ爬�ｦｲ 爬ｨ爬ｮ爰財ｦｬ爬ｰ:</label>
+                                        <label className="block text-[10px] font-bold text-gray-600 mb-0.5">মোবাইল নম্বর:</label>
                                         <input 
                                             type="text" 
                                             value={cardData.customer_phone}
@@ -722,7 +722,7 @@ export default function Halkhata({
                                         />
                                     </div>
                                     <div>
-                                        <label className="block text-[10px] font-bold text-gray-600 mb-0.5">爬伶ｧ財ｦｰ爬ｾ爬ｹ爬歩ｧ�ｦｰ 爬�爬ｿ爬歩ｦｾ爬ｨ爬ｾ:</label>
+                                        <label className="block text-[10px] font-bold text-gray-600 mb-0.5">গ্রাহকের ঠিকানা:</label>
                                         <input 
                                             type="text" 
                                             value={cardData.customer_address}
@@ -731,7 +731,7 @@ export default function Halkhata({
                                         />
                                     </div>
                                     <div>
-                                        <label className="block text-[10px] font-bold text-amber-900 mb-0.5">爬ｪ爰もｦｰ爰財ｦｬ爰�ｦｰ 爬ｬ爬歩ｧ�ｦｯ爬ｼ爬ｾ (爰ｳ):</label>
+                                        <label className="block text-[10px] font-bold text-amber-900 mb-0.5">পূর্বের বকেয়া (৳):</label>
                                         <input 
                                             type="number" 
                                             value={cardData.previous_due}
@@ -740,7 +740,7 @@ export default function Halkhata({
                                         />
                                     </div>
                                     <div>
-                                        <label className="block text-[10px] font-bold text-amber-900 mb-0.5">爬ｨ爬､爰≒ｦｨ 爬歩ｧ�ｦｨ爬ｾ爬歩ｦｾ爬游ｦｾ (爰ｳ):</label>
+                                        <label className="block text-[10px] font-bold text-amber-900 mb-0.5">নতুন কেনাকাটা (৳):</label>
                                         <input 
                                             type="number" 
                                             value={cardData.new_purchase}
@@ -749,7 +749,7 @@ export default function Halkhata({
                                         />
                                     </div>
                                     <div>
-                                        <label className="block text-[10px] font-bold text-emerald-800 mb-0.5">爬壟ｦｲ爬､爬ｿ 爬ｬ爬巵ｦｰ爰�ｦｰ 爬憫ｦｮ爬ｾ (爰ｳ):</label>
+                                        <label className="block text-[10px] font-bold text-emerald-800 mb-0.5">চলতি বছরের জমা (৳):</label>
                                         <input 
                                             type="number" 
                                             value={cardData.current_deposit}
@@ -758,7 +758,7 @@ export default function Halkhata({
                                         />
                                     </div>
                                     <div>
-                                        <label className="block text-[10px] font-bold text-emerald-800 mb-0.5">爬�ｦｨ爰財ｦｯ爬ｾ爬ｨ爰財ｦｯ 爬憫ｦｮ爬ｾ (爰ｳ):</label>
+                                        <label className="block text-[10px] font-bold text-emerald-800 mb-0.5">অন্যান্য জমা (৳):</label>
                                         <input 
                                             type="number" 
                                             value={cardData.other_payment}
@@ -767,7 +767,7 @@ export default function Halkhata({
                                         />
                                     </div>
                                     <div className="sm:col-span-2">
-                                        <label className="block text-[10px] font-bold text-gray-600 mb-0.5">爬�ｦｨ爬ｲ爬ｾ爬�ｦｨ / 爬ｫ爰�ｦｸ爬ｬ爰≒ｦ�:</label>
+                                        <label className="block text-[10px] font-bold text-gray-600 mb-0.5">অনলাইন / ফেসবুক:</label>
                                         <input 
                                             type="text" 
                                             value={cardData.shop_facebook}
@@ -776,7 +776,7 @@ export default function Halkhata({
                                         />
                                     </div>
                                     <div className="sm:col-span-2">
-                                        <label className="block text-[10px] font-bold text-gray-600 mb-0.5">爬伶ｧ財ｦｰ爬ｾ爬ｹ爬� 爬ｶ爰≒ｦｭ爰�ｦ壟ｧ財ｦ巵ｦｾ 爬ｬ爬ｾ爬ｰ爰財ｦ､爬ｾ:</label>
+                                        <label className="block text-[10px] font-bold text-gray-600 mb-0.5">গ্রাহক শুভেচ্ছা বার্তা:</label>
                                         <input 
                                             type="text" 
                                             value={cardData.greeting}
@@ -790,7 +790,7 @@ export default function Halkhata({
                             {/* Toolbar Layout Switcher */}
                             <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                                 <div className="flex items-center gap-2">
-                                    <span className="font-bold text-amber-950 text-[11px]">爬歩ｦｾ爬ｰ爰財ｦ｡爰�ｦｰ 爬ｲ爰�ｦ�ｦ霞ｦ�:</span>
+                                    <span className="font-bold text-amber-950 text-[11px]">কার্ডের লেআউট:</span>
                                     <div className="flex rounded-lg border border-amber-300 p-0.5 bg-white shadow-2xs">
                                         <button
                                             type="button"
@@ -801,7 +801,7 @@ export default function Halkhata({
                                                     : 'text-gray-700 hover:text-gray-950'
                                             }`}
                                         >
-                                            爬ｲ爰財ｦｯ爬ｾ爬ｨ爰財ｦ｡爬ｸ爰財ｦ歩ｧ�ｦｪ 爬ｫ爰金ｦｲ爰財ｦ｡爰�ｦ｡ 爬歩ｦｾ爬ｰ爰財ｦ｡
+                                            ল্যান্ডস্কেপ ফোল্ডেড কার্ড
                                         </button>
                                         <button
                                             type="button"
@@ -812,22 +812,22 @@ export default function Halkhata({
                                                     : 'text-gray-700 hover:text-gray-950'
                                             }`}
                                         >
-                                            爬鐘ｦ歩ｦ� 爬ｪ爰金ｦｰ爰財ｦ游ｧ財ｦｰ爰�ｦ� 爬歩ｦｾ爬ｰ爰財ｦ｡
+                                            একক পোর্ট্রেট কার্ড
                                         </button>
                                     </div>
                                 </div>
 
                                 <div className="flex items-center gap-2">
-                                    <span className="font-bold text-amber-950 text-[11px]">爬ｮ爬ｾ爬吭ｧ財ｦ伶ｦｲ爬ｿ爬� 爬ｬ爬ｾ爬｣爰:</span>
+                                    <span className="font-bold text-amber-950 text-[11px]">মাঙ্গলিক বাণী:</span>
                                     <select
                                         value={auspiciousHeader}
                                         onChange={(e) => setAuspiciousHeader(e.target.value)}
                                         className="text-[11px] py-1 px-2 rounded-lg border-amber-300 bg-white font-bold text-amber-900"
                                     >
-                                        <option value="elahi">爭､爭､ 爬鐘ｦｲ爬ｾ爬ｹ爰 爬ｭ爬ｰ爬ｸ爬ｾ 爭､爭､</option>
-                                        <option value="bismillah">爭､爭､ 爬ｬ爬ｿ爬ｸ爬ｮ爬ｿ爬ｲ爰財ｦｲ爬ｾ爬ｹ爬ｿ爬ｰ 爬ｰ爬ｾ爬ｹ爬ｮ爬ｾ爬ｨ爬ｿ爬ｰ 爬ｰ爬ｾ爬ｹ爰爬ｮ 爭､爭､</option>
-                                        <option value="ganesh">爭､爭､ 爬ｶ爰財ｦｰ爰 爬ｶ爰財ｦｰ爰 爬伶ｦ｣爰�ｦｶ爬ｾ爬ｯ爬ｼ 爬ｨ爬ｮ爬� 爭､爭､</option>
-                                        <option value="shubho">爭､爭､ 爬ｶ爰≒ｦｭ 爬ｨ爬ｬ爬ｬ爬ｰ爰財ｦｷ 爬� 爬ｶ爰≒ｦｭ 爬ｹ爬ｾ爬ｲ爬籾ｦｾ爬､爬ｾ 爭､爭､</option>
+                                        <option value="elahi">।। এলাহী ভরসা ।।</option>
+                                        <option value="bismillah">।। বিসমিল্লাহির রাহমানির রাহীম ।।</option>
+                                        <option value="ganesh">।। শ্রী শ্রী গণেশায় নমঃ ।।</option>
+                                        <option value="shubho">।। শুভ নববর্ষ ও শুভ হালখাতা ।।</option>
                                     </select>
                                 </div>
                             </div>
@@ -879,7 +879,7 @@ export default function Halkhata({
                                                     </p>
                                                     <div className="flex items-center justify-center gap-2 text-amber-700 my-1 select-none">
                                                         <span className="h-px w-10 bg-gradient-to-r from-transparent to-amber-600"></span>
-                                                        <span className="text-[10px]">笨ｦ 笶� 笨ｦ</span>
+                                                        <span className="text-[10px]">✦ ❁ ✦</span>
                                                         <span className="h-px w-10 bg-gradient-to-l from-transparent to-amber-600"></span>
                                                     </div>
                                                 </div>
@@ -905,19 +905,19 @@ export default function Halkhata({
 
                                                     {/* Bengali New Year Banner Ribbon */}
                                                     <div className="inline-flex items-center gap-2 mt-2 bg-gradient-to-r from-[#8B0000] via-[#a81616] to-[#8B0000] text-amber-100 font-bold text-xs px-5 py-1 rounded-full shadow-sm border border-amber-300">
-                                                        <span>笶�</span>
-                                                        <span>爬ｶ爰≒ｦｭ 爬ｨ爬ｬ爬ｬ爬ｰ爰財ｦｷ 爬� 爬ｬ爬ｾ爬ｰ爰財ｦｷ爬ｿ爬� 爬ｹ爬ｾ爬ｲ爬籾ｦｾ爬､爬ｾ 爬霞ｧ錫ｦｸ爬ｬ 窶� {toBnDigits(year)}</span>
-                                                        <span>笶�</span>
+                                                        <span>✿</span>
+                                                        <span>শুভ নববর্ষ ও বার্ষিক হালখাতা উৎসব — {toBnDigits(year)}</span>
+                                                        <span>✿</span>
                                                     </div>
                                                 </div>
 
                                                 {/* Elegant Bengali Customer Greeting */}
                                                 <div className="my-3 p-3 bg-white rounded-xl border-2 border-dashed border-amber-300 text-center shadow-2xs">
                                                     <p className="text-xs text-amber-950 font-semibold leading-relaxed font-serif">
-                                                        窶悳cardData.greeting}窶�
+                                                        “{cardData.greeting}”?
                                                     </p>
                                                     <p className="text-[11px] text-gray-600 mt-1.5 leading-normal">
-                                                        爬ｨ爬､爰≒ｦｨ 爬ｬ爬巵ｦｰ爰�ｦｰ 爬ｶ爰≒ｦｭ爬ｲ爬伶ｧ財ｦｨ爰� 爬�ｦｮ爬ｾ爬ｦ爰�ｦｰ 爬ｦ爰金ｦ歩ｦｾ爬ｨ爰� 爬ｮ爬ｿ爬ｷ爰財ｦ游ｦｿ爬ｮ爰≒ｦ� 爬� 爬ｪ爰≒ｦｰ爬ｾ爬､爬ｨ 爬ｹ爬ｿ爬ｸ爬ｾ爬ｬ 爬ｨ爬ｿ爬ｷ爰財ｦｪ爬､爰財ｦ､爬ｿ 爬歩ｦｰ爰� 爬ｨ爬､爰≒ｦｨ 爬ｬ爬巵ｦｰ爰�ｦｰ 爬ｨ爬､爰≒ｦｨ 爬籾ｦ､爬ｿ爬ｯ爬ｼ爬ｾ爬ｨ 爬霞ｦｨ爰財ｦｮ爰金ｦ壟ｦｨ爰� 爬�ｦｪ爬ｨ爬ｾ爬歩ｧ� 爬ｸ爬ｾ爬ｦ爬ｰ 爬ｨ爬ｿ爬ｮ爬ｨ爰財ｦ､爰財ｦｰ爬｣ 爬憫ｦｾ爬ｨ爬ｾ爬壟ｧ財ｦ巵ｦｿ爭､
+                                                        নতুন বছরের শুভলগ্নে আমাদের দোকানে মিষ্টিমুখ ও পুরাতন হিসাব নিষ্পত্তি করে নতুন বছরের নতুন খতিয়ান উন্মোচনে আপনাকে সাদর নিমন্ত্রণ জানাচ্ছি।
                                                     </p>
                                                 </div>
 
@@ -925,15 +925,15 @@ export default function Halkhata({
                                                 <div className="bg-amber-100/50 rounded-xl p-2.5 border border-amber-300 text-[11px] text-gray-900 space-y-1">
                                                     <div className="flex items-center gap-1.5">
                                                         <Calendar className="w-3.5 h-3.5 text-[#8B0000] flex-shrink-0" />
-                                                        <span><strong>爬霞ｧ錫ｦｸ爬ｬ爰�ｦｰ 爬､爬ｾ爬ｰ爬ｿ爬�:</strong> {cardData.event_date}</span>
+                                                        <span><strong>উৎসবের তারিখ:</strong> {cardData.event_date}</span>
                                                     </div>
                                                     <div className="flex items-center gap-1.5">
                                                         <Clock className="w-3.5 h-3.5 text-[#8B0000] flex-shrink-0" />
-                                                        <span><strong>爬ｸ爬ｮ爬ｯ爬ｼ:</strong> {cardData.event_time}</span>
+                                                        <span><strong>সময়:</strong> {cardData.event_time}</span>
                                                     </div>
                                                     <div className="flex items-center gap-1.5">
                                                         <Gift className="w-3.5 h-3.5 text-amber-700 flex-shrink-0" />
-                                                        <span><strong>爬ｬ爬ｿ爬ｶ爰�ｦｷ 爬�ｦｪ爰財ｦｯ爬ｾ爬ｯ爬ｼ爬ｨ:</strong> 爬説ｦ､爬ｿ爬ｹ爰財ｦｯ爬ｬ爬ｾ爬ｹ爰 爬ｮ爬ｿ爬ｷ爰財ｦ游ｦｿ爬ｮ爰≒ｦ� 爬� 爬ｬ爬ｿ爬ｶ爰�ｦｷ 爬霞ｦｪ爬ｹ爬ｾ爬ｰ</span>
+                                                        <span><strong>বিশেষ আপ্যায়ন:</strong> ঐতিহ্যবাহী মিষ্টিমুখ ও বিশেষ উপহার</span>
                                                     </div>
                                                 </div>
                                             </div>
@@ -942,16 +942,16 @@ export default function Halkhata({
                                             <div className="pt-3 border-t border-amber-200 text-[10.5px] text-gray-700 space-y-0.5 mt-3">
                                                 <div className="flex items-center gap-1.5">
                                                     <MapPin className="w-3.5 h-3.5 text-[#8B0000] flex-shrink-0" />
-                                                    <span><strong>爬�爬ｿ爬歩ｦｾ爬ｨ爬ｾ:</strong> {cardData.shop_address}</span>
+                                                    <span><strong>ঠিকানা:</strong> {cardData.shop_address}</span>
                                                 </div>
                                                 <div className="flex items-center gap-1.5">
                                                     <Phone className="w-3.5 h-3.5 text-[#8B0000] flex-shrink-0" />
-                                                    <span><strong>爬ｮ爰金ｦｬ爬ｾ爬�ｦｲ:</strong> {toBnDigits(cardData.shop_phone)}</span>
+                                                    <span><strong>মোবাইল:</strong> {toBnDigits(cardData.shop_phone)}</span>
                                                 </div>
                                                 {cardData.shop_facebook && (
                                                     <div className="flex items-center gap-1.5">
                                                         <Globe className="w-3.5 h-3.5 text-amber-800 flex-shrink-0" />
-                                                        <span><strong>爬�ｦｨ爬ｲ爬ｾ爬�ｦｨ:</strong> {cardData.shop_facebook}</span>
+                                                        <span><strong>অনলাইন:</strong> {cardData.shop_facebook}</span>
                                                     </div>
                                                 )}
                                             </div>
@@ -966,14 +966,14 @@ export default function Halkhata({
                                                 <div className="flex justify-between items-center pb-2 border-b-2 border-[#8B0000]">
                                                     <div>
                                                         <h2 className="text-base font-black text-[#8B0000] font-serif uppercase tracking-wide">
-                                                            爬ｹ爬ｾ爬ｲ爬籾ｦｾ爬､爬ｾ 爬ｹ爬ｿ爬ｸ爬ｾ爬ｬ 爬ｬ爬ｿ爬ｬ爬ｰ爬｣爰 爬� 爬籾ｦ､爬ｿ爬ｯ爬ｼ爬ｾ爬ｨ
+                                                            হালখাতা হিসাব বিবরণী ও খতিয়ান
                                                         </h2>
                                                         <p className="text-[10px] text-gray-600 font-bold">
-                                                            爬歩ｦｾ爬ｰ爰財ｦ｡ 爬ｨ爬�: 爬ｹ爬ｾ爬ｲ爬籾ｦｾ爬､爬ｾ-{toBnDigits(year)}-{toBnCustomerCode(selectedCustomer)}
+                                                            কার্ড নং: হালখাতা-{toBnDigits(year)}-{toBnCustomerCode(selectedCustomer)}
                                                         </p>
                                                     </div>
                                                     <div className="text-right">
-                                                        <span className="text-[10px] text-gray-500 font-bold block">爬ｹ爬ｿ爬ｸ爬ｾ爬ｬ爰�ｦｰ 爬､爬ｾ爬ｰ爬ｿ爬�:</span>
+                                                        <span className="text-[10px] text-gray-500 font-bold block">হিসাবের তারিখ:</span>
                                                         <span className="text-xs font-bold text-gray-900">{cardData.account_date}</span>
                                                     </div>
                                                 </div>
@@ -982,20 +982,20 @@ export default function Halkhata({
                                                 <div className="bg-amber-50/40 rounded-xl p-2.5 border border-amber-300 text-xs my-2.5">
                                                     <div className="grid grid-cols-2 gap-2">
                                                         <div>
-                                                            <span className="text-[10px] text-amber-900 font-bold uppercase block">爬伶ｧ財ｦｰ爬ｾ爬ｹ爬歩ｧ�ｦｰ 爬ｨ爬ｾ爬ｮ:</span>
-                                                            <span className="font-black text-gray-900 text-sm">{cardData.customer_name || '爬ｸ爬ｮ爰財ｦｮ爬ｾ爬ｨ爬ｿ爬､ 爬伶ｧ財ｦｰ爬ｾ爬ｹ爬�'}</span>
+                                                            <span className="text-[10px] text-amber-900 font-bold uppercase block">গ্রাহকের নাম:</span>
+                                                            <span className="font-black text-gray-900 text-sm">{cardData.customer_name || 'সম্মানিত গ্রাহক'}</span>
                                                         </div>
                                                         <div className="text-right">
-                                                            <span className="text-[10px] text-amber-900 font-bold uppercase block">爬ｮ爰金ｦｬ爬ｾ爬�ｦｲ 爬ｨ爬ｮ爰財ｦｬ爬ｰ:</span>
-                                                            <span className="font-bold text-gray-800">{toBnDigits(cardData.customer_phone) || '窶�'}</span>
+                                                            <span className="text-[10px] text-amber-900 font-bold uppercase block">মোবাইল নম্বর:</span>
+                                                            <span className="font-bold text-gray-800">{toBnDigits(cardData.customer_phone) || '—'}</span>
                                                         </div>
                                                         <div className="col-span-2 pt-1 border-t border-amber-200/60 flex justify-between">
                                                             <div>
-                                                                <span className="text-[10px] text-amber-900 font-bold uppercase">爬�爬ｿ爬歩ｦｾ爬ｨ爬ｾ: </span>
-                                                                <span className="text-gray-800 font-medium">{cardData.customer_address || '爬ｸ爰財ｦ･爬ｾ爬ｨ爰爬ｯ爬ｼ 爬伶ｧ財ｦｰ爬ｾ爬ｹ爬�'}</span>
+                                                                <span className="text-[10px] text-amber-900 font-bold uppercase">ঠিকানা: </span>
+                                                                <span className="text-gray-800 font-medium">{cardData.customer_address || 'স্থানীয় গ্রাহক'}</span>
                                                             </div>
                                                             <div>
-                                                                <span className="text-[10px] text-amber-900 font-bold uppercase">爬ｹ爬ｿ爬ｸ爬ｾ爬ｬ 爬ｨ爬�: </span>
+                                                                <span className="text-[10px] text-amber-900 font-bold uppercase">হিসাব নং: </span>
                                                                 <span className="font-bold text-[#8B0000]">{toBnCustomerCode(selectedCustomer)}</span>
                                                             </div>
                                                         </div>
@@ -1005,19 +1005,19 @@ export default function Halkhata({
                                                 {/* Structured Bengali Financial Account Grid */}
                                                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 mb-2.5 text-[11px]">
                                                     <div className="bg-amber-50/70 p-2 rounded-lg border border-amber-200 text-center shadow-2xs">
-                                                        <span className="text-[10px] text-gray-600 block">爰ｧ. 爬ｪ爰もｦｰ爰財ｦｬ爰�ｦｰ 爬ｬ爬歩ｧ�ｦｯ爬ｼ爬ｾ</span>
+                                                        <span className="text-[10px] text-gray-600 block">১. পূর্বের বকেয়া</span>
                                                         <span className="font-bold text-amber-950 text-xs mt-0.5 block">{fmtTaka(cardData.previous_due)}</span>
                                                     </div>
                                                     <div className="bg-amber-50/70 p-2 rounded-lg border border-amber-200 text-center shadow-2xs">
-                                                        <span className="text-[10px] text-gray-600 block">爰ｨ. 爬ｨ爬､爰≒ｦｨ 爬歩ｧ�ｦｨ爬ｾ爬歩ｦｾ爬游ｦｾ</span>
+                                                        <span className="text-[10px] text-gray-600 block">২. নতুন কেনাকাটা</span>
                                                         <span className="font-bold text-amber-900 text-xs mt-0.5 block">{fmtTaka(cardData.new_purchase)}</span>
                                                     </div>
                                                     <div className="bg-emerald-50/70 p-2 rounded-lg border border-emerald-200 text-center shadow-2xs">
-                                                        <span className="text-[10px] text-emerald-800 block">爰ｩ. 爬壟ｦｲ爬､爬ｿ 爬ｬ爬巵ｦｰ爰�ｦｰ 爬憫ｦｮ爬ｾ</span>
+                                                        <span className="text-[10px] text-emerald-800 block">৩. চলতি বছরের জমা</span>
                                                         <span className="font-bold text-emerald-700 text-xs mt-0.5 block">{fmtTaka(cardData.current_deposit)}</span>
                                                     </div>
                                                     <div className="bg-emerald-50/70 p-2 rounded-lg border border-emerald-200 text-center shadow-2xs">
-                                                        <span className="text-[10px] text-emerald-800 block">爰ｪ. 爬�ｦｨ爰財ｦｯ爬ｾ爬ｨ爰財ｦｯ 爬憫ｦｮ爬ｾ</span>
+                                                        <span className="text-[10px] text-emerald-800 block">৪. অন্যান্য জমা</span>
                                                         <span className="font-bold text-emerald-700 text-xs mt-0.5 block">{fmtTaka(cardData.other_payment)}</span>
                                                     </div>
                                                 </div>
@@ -1026,15 +1026,15 @@ export default function Halkhata({
                                                 <div className="bg-gradient-to-r from-amber-50 via-white to-amber-50 rounded-xl p-2 border-2 border-amber-300 mb-2.5 shadow-2xs">
                                                     <div className="grid grid-cols-3 gap-2 text-center text-xs">
                                                         <div className="border-r border-amber-200 pr-1">
-                                                            <span className="text-[10px] font-bold text-gray-600 block">爬ｮ爰金ｦ� 爬ｪ爬ｾ爬内ｦｨ爬ｾ:</span>
+                                                            <span className="text-[10px] font-bold text-gray-600 block">মোট পাওনা:</span>
                                                             <span className="font-black text-amber-900 text-sm">{fmtTaka(totalDue)}</span>
                                                         </div>
                                                         <div className="border-r border-amber-200 pr-1">
-                                                            <span className="text-[10px] font-bold text-emerald-800 block">爬ｮ爰金ｦ� 爬憫ｦｮ爬ｾ:</span>
+                                                            <span className="text-[10px] font-bold text-emerald-800 block">মোট জমা:</span>
                                                             <span className="font-black text-emerald-700 text-sm">{fmtTaka(totalPaid)}</span>
                                                         </div>
                                                         <div>
-                                                            <span className="text-[10px] font-bold text-rose-700 block">爬ｬ爬ｰ爰財ｦ､爬ｮ爬ｾ爬ｨ 爬ｬ爬歩ｧ�ｦｯ爬ｼ爬ｾ:</span>
+                                                            <span className="text-[10px] font-bold text-rose-700 block">বর্তমান বকেয়া:</span>
                                                             <span className={`font-black text-sm ${balanceDue > 0 ? 'text-rose-700' : 'text-emerald-700'}`}>
                                                                 {fmtTaka(balanceDue)}
                                                             </span>
@@ -1045,24 +1045,24 @@ export default function Halkhata({
                                                 {/* Transaction Table with Clean Writable Lines */}
                                                 <div>
                                                     <p className="text-[10.5px] font-bold text-[#8B0000] mb-1 flex items-center gap-1 font-serif">
-                                                        <span>爬ｲ爰�ｦｨ爬ｦ爰�ｦｨ 爬� 爬籾ｦ､爬ｿ爬ｯ爬ｼ爬ｾ爬ｨ 爬ｹ爬ｿ爬ｸ爬ｾ爬ｬ 爬巵ｦ�:</span>
+                                                        <span>লেনদেন ও খতিয়ান হিসাব ছক:</span>
                                                     </p>
                                                     <table className="w-full text-left text-[10.5px] border-collapse border border-gray-300">
                                                         <thead>
                                                             <tr className="bg-[#8B0000] text-amber-100 font-bold text-center">
-                                                                <th className="py-1 px-1.5 border border-amber-800 w-20">爬､爬ｾ爬ｰ爬ｿ爬�</th>
-                                                                <th className="py-1 px-1.5 border border-amber-800">爬ｬ爬ｿ爬ｬ爬ｰ爬｣</th>
-                                                                <th className="py-1 px-1.5 border border-amber-800 text-right w-20">爬憫ｦｮ爬ｾ (爰ｳ)</th>
-                                                                <th className="py-1 px-1.5 border border-amber-800 text-right w-24">爬籾ｦｰ爬�/爬歩ｧ�ｦｨ爬ｾ爬歩ｦｾ爬游ｦｾ (爰ｳ)</th>
-                                                                <th className="py-1 px-1.5 border border-amber-800 text-right w-24">爬�ｦｬ爬ｶ爬ｿ爬ｷ爰財ｦ� 爬ｬ爬歩ｧ�ｦｯ爬ｼ爬ｾ (爰ｳ)</th>
+                                                                <th className="py-1 px-1.5 border border-amber-800 w-20">তারিখ</th>
+                                                                <th className="py-1 px-1.5 border border-amber-800">বিবরণ</th>
+                                                                <th className="py-1 px-1.5 border border-amber-800 text-right w-20">জমা (৳)</th>
+                                                                <th className="py-1 px-1.5 border border-amber-800 text-right w-24">খরচ/কেনাকাটা (৳)</th>
+                                                                <th className="py-1 px-1.5 border border-amber-800 text-right w-24">অবশিষ্ট বকেয়া (৳)</th>
                                                             </tr>
                                                         </thead>
                                                         <tbody className="divide-y divide-gray-200 text-gray-800 bg-white">
                                                             {/* Row 1: Carried Forward Previous Due */}
                                                             <tr className="bg-amber-50/40 font-medium">
-                                                                <td className="py-1 px-1.5 border border-gray-200 text-center text-gray-600 font-serif">爰ｧ爬ｲ爬ｾ 爬ｬ爰謂ｦｶ爬ｾ爬�</td>
-                                                                <td className="py-1 px-1.5 border border-gray-200 font-bold">爬ｪ爰財ｦｰ爬ｾ爬ｰ爬ｮ爰財ｦｭ爬ｿ爬� 爬ｬ爬歩ｧ�ｦｯ爬ｼ爬ｾ 爬憫ｧ�ｦｰ</td>
-                                                                <td className="py-1 px-1.5 border border-gray-200 text-right">窶�</td>
+                                                                <td className="py-1 px-1.5 border border-gray-200 text-center text-gray-600 font-serif">১লা বৈশাখ</td>
+                                                                <td className="py-1 px-1.5 border border-gray-200 font-bold">প্রারম্ভিক বকেয়া জের</td>
+                                                                <td className="py-1 px-1.5 border border-gray-200 text-right">—</td>
                                                                 <td className="py-1 px-1.5 border border-gray-200 text-right font-bold text-amber-900">{fmtTaka(cardData.previous_due)}</td>
                                                                 <td className="py-1 px-1.5 border border-gray-200 text-right font-bold">{fmtTaka(cardData.previous_due)}</td>
                                                             </tr>
@@ -1070,8 +1070,8 @@ export default function Halkhata({
                                                             {Number(cardData.new_purchase) > 0 && (
                                                                 <tr>
                                                                     <td className="py-1 px-1.5 border border-gray-200 text-center text-gray-600">{toBnDigits(year)}</td>
-                                                                    <td className="py-1 px-1.5 border border-gray-200">爬ｨ爬､爰≒ｦｨ 爬�ｦｲ爬もｦ歩ｦｾ爬ｰ 爬歩ｧ財ｦｰ爬ｯ爬ｼ</td>
-                                                                    <td className="py-1 px-1.5 border border-gray-200 text-right">窶�</td>
+                                                                    <td className="py-1 px-1.5 border border-gray-200">নতুন অলংকার ক্রয়</td>
+                                                                    <td className="py-1 px-1.5 border border-gray-200 text-right">—</td>
                                                                     <td className="py-1 px-1.5 border border-gray-200 text-right font-bold text-amber-900">{fmtTaka(cardData.new_purchase)}</td>
                                                                     <td className="py-1 px-1.5 border border-gray-200 text-right font-bold">{fmtTaka(Number(cardData.previous_due) + Number(cardData.new_purchase))}</td>
                                                                 </tr>
@@ -1080,9 +1080,9 @@ export default function Halkhata({
                                                             {Number(cardData.current_deposit) > 0 && (
                                                                 <tr>
                                                                     <td className="py-1 px-1.5 border border-gray-200 text-center text-gray-600">{toBnDigits(year)}</td>
-                                                                    <td className="py-1 px-1.5 border border-gray-200">爬ｹ爬ｾ爬ｲ爬籾ｦｾ爬､爬ｾ 爬ｪ爬ｰ爬ｿ爬ｶ爰金ｦｧ 爬憫ｦｮ爬ｾ</td>
+                                                                    <td className="py-1 px-1.5 border border-gray-200">হালখাতা পরিশোধ জমা</td>
                                                                     <td className="py-1 px-1.5 border border-gray-200 text-right font-bold text-emerald-700">{fmtTaka(cardData.current_deposit)}</td>
-                                                                    <td className="py-1 px-1.5 border border-gray-200 text-right">窶�</td>
+                                                                    <td className="py-1 px-1.5 border border-gray-200 text-right">—</td>
                                                                     <td className="py-1 px-1.5 border border-gray-200 text-right font-bold">{fmtTaka(balanceDue)}</td>
                                                                 </tr>
                                                             )}
@@ -1106,23 +1106,23 @@ export default function Halkhata({
                                                 {/* Customer Signature */}
                                                 <div className="text-center">
                                                     <div className="border-t-2 border-gray-700 w-32 pt-1 text-[10.5px] text-gray-800 font-bold">
-                                                        爬伶ｧ財ｦｰ爬ｾ爬ｹ爬歩ｧ�ｦｰ 爬ｸ爰財ｦｬ爬ｾ爬歩ｧ財ｦｷ爬ｰ
+                                                        গ্রাহকের স্বাক্ষর
                                                     </div>
                                                 </div>
 
                                                 {/* Auspicious Stamped Seal */}
                                                 <div className="w-20 h-20 rounded-full border-2 border-dashed border-[#8B0000] p-0.5 flex items-center justify-center text-center text-[#8B0000] select-none rotate-[-6deg] bg-amber-50/50 shadow-2xs">
                                                     <div className="w-full h-full rounded-full border border-[#8B0000] flex flex-col items-center justify-center p-0.5">
-                                                        <span className="text-[6.5px] font-bold tracking-widest uppercase">笘� 爬ｶ爰≒ｦｭ 爬ｹ爬ｾ爬ｲ爬籾ｦｾ爬､爬ｾ 笘�</span>
+                                                        <span className="text-[6.5px] font-bold tracking-widest uppercase">★ শুভ হালখাতা ★</span>
                                                         <span className="text-[11px] font-black font-serif my-0.5">{toBnDigits(year)}</span>
-                                                        <span className="text-[6.5px] font-bold">爬�ｦｨ爰≒ｦｮ爰金ｦｦ爬ｿ爬､ 爬ｹ爬ｿ爬ｸ爬ｾ爬ｬ</span>
+                                                        <span className="text-[6.5px] font-bold">অনুমোদিত হিসাব</span>
                                                     </div>
                                                 </div>
 
                                                 {/* Authorized Signatory */}
                                                 <div className="text-center">
                                                     <div className="border-t-2 border-gray-700 w-44 pt-1 text-[10.5px] text-gray-800 font-bold">
-                                                        爬ｬ爬ｿ爬ｨ爰爬､ 窶� 爬ｸ爰財ｦｬ爬､爰財ｦｬ爬ｾ爬ｧ爬ｿ爬歩ｦｾ爬ｰ爰 / 爬ｹ爬ｿ爬ｸ爬ｾ爬ｬ爬ｰ爬歩ｧ財ｦｷ爬�
+                                                        বিনীত — স্বত্বাধিকারী / হিসাবরক্ষক
                                                     </div>
                                                 </div>
                                             </div>
@@ -1152,49 +1152,49 @@ export default function Halkhata({
                                             {cardData.shop_name}
                                         </h2>
                                         <p className="text-xs text-amber-950 font-bold">{cardData.shop_tagline}</p>
-                                        <p className="text-[11px] text-gray-600">爬�爬ｿ爬歩ｦｾ爬ｨ爬ｾ: {cardData.shop_address} | 爬ｮ爰金ｦｬ爬ｾ爬�ｦｲ: {toBnDigits(cardData.shop_phone)}</p>
+                                        <p className="text-[11px] text-gray-600">ঠিকানা: {cardData.shop_address} | মোবাইল: {toBnDigits(cardData.shop_phone)}</p>
                                         
                                         <div className="inline-block mt-2 bg-gradient-to-r from-[#8B0000] to-[#a81616] text-amber-100 font-bold text-xs px-5 py-1 rounded-full border border-amber-300">
-                                            爬ｬ爬ｾ爬ｰ爰財ｦｷ爬ｿ爬� 爬ｶ爰≒ｦｭ 爬ｹ爬ｾ爬ｲ爬籾ｦｾ爬､爬ｾ 爬霞ｧ錫ｦｸ爬ｬ 窶� {toBnDigits(year)} 爬ｸ爬ｾ爬ｲ
+                                            বার্ষিক শুভ হালখাতা উৎসব — {toBnDigits(year)} সাল
                                         </div>
                                     </div>
 
                                     {/* Customer Greeting */}
                                     <div className="my-3 p-2.5 bg-amber-50/60 rounded-xl border border-amber-300 text-center">
-                                        <p className="text-xs text-amber-950 font-serif italic">窶悳cardData.greeting}窶�</p>
+                                        <p className="text-xs text-amber-950 font-serif italic">“{cardData.greeting}”?</p>
                                     </div>
 
                                     {/* Customer Details */}
                                     <div className="bg-amber-50/30 rounded-xl p-2.5 border border-amber-200 text-xs mb-3">
                                         <div className="grid grid-cols-2 gap-1.5">
-                                            <div><strong>爬伶ｧ財ｦｰ爬ｾ爬ｹ爬歩ｧ�ｦｰ 爬ｨ爬ｾ爬ｮ:</strong> {cardData.customer_name}</div>
-                                            <div className="text-right"><strong>爬ｮ爰金ｦｬ爬ｾ爬�ｦｲ:</strong> {toBnDigits(cardData.customer_phone)}</div>
-                                            <div><strong>爬�爬ｿ爬歩ｦｾ爬ｨ爬ｾ:</strong> {cardData.customer_address}</div>
-                                            <div className="text-right"><strong>爬､爬ｾ爬ｰ爬ｿ爬�:</strong> {cardData.account_date}</div>
+                                            <div><strong>গ্রাহকের নাম:</strong> {cardData.customer_name}</div>
+                                            <div className="text-right"><strong>মোবাইল:</strong> {toBnDigits(cardData.customer_phone)}</div>
+                                            <div><strong>ঠিকানা:</strong> {cardData.customer_address}</div>
+                                            <div className="text-right"><strong>তারিখ:</strong> {cardData.account_date}</div>
                                         </div>
                                     </div>
 
                                     {/* Financial Summary */}
                                     <div className="rounded-xl border-2 border-[#8B0000] overflow-hidden text-xs mb-3">
                                         <div className="bg-[#8B0000] text-amber-100 px-3 py-1.5 font-bold flex justify-between">
-                                            <span>爬ｹ爬ｾ爬ｲ爬籾ｦｾ爬､爬ｾ 爬ｦ爰�ｦｨ爬ｾ-爬ｪ爬ｾ爬内ｦｨ爬ｾ 爬ｬ爬ｿ爬ｬ爬ｰ爬｣爰</span>
-                                            <span>爬游ｦｾ爬歩ｦｾ爬ｰ 爬ｪ爬ｰ爬ｿ爬ｮ爬ｾ爬｣</span>
+                                            <span>হালখাতা দেনা-পাওনা বিবরণী</span>
+                                            <span>টাকার পরিমাণ</span>
                                         </div>
                                         <div className="divide-y divide-gray-100 bg-white">
                                             <div className="px-3 py-1.5 flex justify-between">
-                                                <span>爰ｧ. 爬ｪ爰もｦｰ爰財ｦｬ爰�ｦｰ 爬ｬ爬歩ｧ�ｦｯ爬ｼ爬ｾ:</span>
+                                                <span>১. পূর্বের বকেয়া:</span>
                                                 <span className="font-bold">{fmtTaka(cardData.previous_due)}</span>
                                             </div>
                                             <div className="px-3 py-1.5 flex justify-between">
-                                                <span>爰ｨ. 爬ｨ爬､爰≒ｦｨ 爬歩ｧ�ｦｨ爬ｾ爬歩ｦｾ爬游ｦｾ (+):</span>
+                                                <span>২. নতুন কেনাকাটা (+):</span>
                                                 <span className="font-bold text-amber-900">{fmtTaka(cardData.new_purchase)}</span>
                                             </div>
                                             <div className="px-3 py-1.5 flex justify-between">
-                                                <span>爰ｩ. 爬壟ｦｲ爬､爬ｿ 爬ｬ爬巵ｦｰ爰�ｦｰ 爬憫ｦｮ爬ｾ (-):</span>
+                                                <span>৩. চলতি বছরের জমা (-):</span>
                                                 <span className="font-bold text-emerald-700">{fmtTaka(cardData.current_deposit)}</span>
                                             </div>
                                             <div className="px-3 py-2 bg-amber-50 flex justify-between font-bold border-t border-amber-200">
-                                                <span className="text-[#8B0000] font-black">爬ｬ爬ｰ爰財ｦ､爬ｮ爬ｾ爬ｨ 爬ｬ爬歩ｧ�ｦｯ爬ｼ爬ｾ 爬憫ｧ�ｦｰ:</span>
+                                                <span className="text-[#8B0000] font-black">বর্তমান বকেয়া জের:</span>
                                                 <span className="text-sm font-black text-rose-700">{fmtTaka(balanceDue)}</span>
                                             </div>
                                         </div>
@@ -1202,8 +1202,8 @@ export default function Halkhata({
 
                                     {/* Signatures */}
                                     <div className="pt-3 border-t border-dashed border-gray-300 flex justify-between text-[11px]">
-                                        <div className="border-t border-gray-500 w-32 text-center pt-1">爬伶ｧ財ｦｰ爬ｾ爬ｹ爬歩ｧ�ｦｰ 爬ｸ爰財ｦｬ爬ｾ爬歩ｧ財ｦｷ爬ｰ</div>
-                                        <div className="border-t border-gray-500 w-36 text-center pt-1">爬歩ｦｰ爰財ｦ､爰�ｦｪ爬歩ｧ財ｦｷ爰�ｦｰ 爬ｸ爰財ｦｬ爬ｾ爬歩ｧ財ｦｷ爬ｰ</div>
+                                        <div className="border-t border-gray-500 w-32 text-center pt-1">গ্রাহকের স্বাক্ষর</div>
+                                        <div className="border-t border-gray-500 w-36 text-center pt-1">কর্তৃপক্ষের স্বাক্ষর</div>
                                     </div>
                                 </div>
                             )}
@@ -1214,7 +1214,7 @@ export default function Halkhata({
                         <div className="flex-shrink-0 px-5 py-3 border-t-2 border-amber-300 flex items-center justify-between bg-gray-50 print:hidden">
                             <div className="text-xs text-gray-600 font-medium flex items-center gap-2">
                                 <span className="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-                                <span>A4 爬ｲ爰財ｦｯ爬ｾ爬ｨ爰財ｦ｡爬ｸ爰財ｦ歩ｧ�ｦｪ 爬ｮ爰金ｦ｡爰� 爬ｪ爰財ｦｰ爬ｿ爬ｨ爰財ｦ� 爬ｬ爬ｾ PDF 爬ｹ爬ｿ爬ｸ爰�ｦｬ爰� 爬ｸ爬もｦｰ爬歩ｧ財ｦｷ爬｣ 爬歩ｦｰ爰≒ｦｨ爭､</span>
+                                <span>A4 ল্যান্ডস্কেপ মোডে প্রিন্ট বা PDF হিসেবে সংরক্ষণ করুন।</span>
                             </div>
                             <div className="flex items-center gap-2">
                                 <button
@@ -1222,7 +1222,7 @@ export default function Halkhata({
                                     onClick={closeSlipModal}
                                     className="px-4 py-2 bg-gray-200 hover:bg-gray-300 text-gray-800 rounded-xl text-xs font-bold transition cursor-pointer"
                                 >
-                                    爬ｬ爬ｨ爰財ｦｧ 爬歩ｦｰ爰≒ｦｨ
+                                    বন্ধ করুন
                                 </button>
                                 <button
                                     type="button"
@@ -1231,7 +1231,7 @@ export default function Halkhata({
                                     style={{ backgroundColor: 'rgb(177, 118, 51)' }}
                                 >
                                     <Printer className="w-4 h-4" />
-                                    <span>爬歩ｦｾ爬ｰ爰財ｦ｡ 爬ｪ爰財ｦｰ爬ｿ爬ｨ爰財ｦ� / PDF</span>
+                                    <span>কার্ড প্রিন্ট / PDF</span>
                                 </button>
                             </div>
                         </div>
@@ -1256,7 +1256,7 @@ export default function Halkhata({
                             <div className="flex items-center gap-2">
                                 <Layers className="w-5 h-5 text-amber-800" />
                                 <h3 className="font-bold text-gray-900 text-sm">
-                                    爬鐘ｦ歩ｦｸ爬ｾ爬･爰� 爬ｸ爬歩ｦｲ 爬伶ｧ財ｦｰ爬ｾ爬ｹ爬歩ｧ�ｦｰ 爬ｹ爬ｾ爬ｲ爬籾ｦｾ爬､爬ｾ 爬歩ｦｾ爬ｰ爰財ｦ｡ 爬ｪ爰財ｦｰ爬ｿ爬ｨ爰財ｦ� ({toBnDigits(customerList.length)} 爬游ｦｿ 爬歩ｦｾ爬ｰ爰財ｦ｡)
+                                    একসাথে সকল গ্রাহকের হালখাতা কার্ড প্রিন্ট ({toBnDigits(customerList.length)} টি কার্ড)
                                 </h3>
                             </div>
                             <div className="flex items-center gap-2">
@@ -1265,7 +1265,7 @@ export default function Halkhata({
                                     onClick={() => setBatchModalOpen(false)}
                                     className="px-3.5 py-1.5 bg-gray-200 text-gray-800 rounded-xl text-xs font-bold transition cursor-pointer"
                                 >
-                                    爬ｬ爬ｨ爰財ｦｧ 爬歩ｦｰ爰≒ｦｨ
+                                    বন্ধ করুন
                                 </button>
                                 <button
                                     type="button"
@@ -1274,7 +1274,7 @@ export default function Halkhata({
                                     style={{ backgroundColor: 'rgb(177, 118, 51)' }}
                                 >
                                     <Printer className="w-4 h-4" />
-                                    <span>爬ｸ爬歩ｦｲ 爬歩ｦｾ爬ｰ爰財ｦ｡ 爬ｪ爰財ｦｰ爬ｿ爬ｨ爰財ｦ� 爬歩ｦｰ爰≒ｦｨ</span>
+                                    <span>সকল কার্ড প্রিন্ট করুন</span>
                                 </button>
                             </div>
                         </div>
@@ -1299,22 +1299,22 @@ export default function Halkhata({
                                                 {/* Left Panel */}
                                                 <div className="flex flex-col justify-between p-4 bg-amber-50/40 rounded-xl border border-amber-200">
                                                     <div className="text-center">
-                                                        <p className="text-xs font-bold text-[#8B0000] font-serif">爭､爭､ 爬鐘ｦｲ爬ｾ爬ｹ爰 爬ｭ爬ｰ爬ｸ爬ｾ 爭､爭､</p>
-                                                        <h2 className="text-2xl font-black text-[#8B0000] font-serif mt-1">{company?.name || cardData.shop_name || '爬ｸ爰財ｦｬ爬ｰ爰財ｦ｣爬ｾ爬ｲ爬もｦ歩ｦｾ爬ｰ 爬憫ｧ≒ｦｯ爬ｼ爰�ｦｲ爬ｾ爬ｰ爰財ｦｸ'}</h2>
-                                                        <p className="text-xs text-amber-950 font-bold">{company?.tagline || '爬ｸ爰財ｦｬ爬ｰ爰財ｦ｣, 爬ｰ爰呉ｦｪ爰財ｦｯ 爬� 爬｡爬ｾ爬ｯ爬ｼ爬ｮ爬ｨ爰財ｦ｡ 爬�ｦｲ爬もｦ歩ｦｾ爬ｰ爰�ｦｰ 爬ｨ爬ｿ爬ｰ爰財ｦｭ爬ｰ爬ｯ爰金ｦ伶ｧ財ｦｯ 爬ｪ爰財ｦｰ爬､爬ｿ爬ｷ爰財ｦ�爬ｾ爬ｨ'}</p>
-                                                        <p className="text-[10px] text-gray-600 mt-1">爬�爬ｿ爬歩ｦｾ爬ｨ爬ｾ: {c.branch_address || company?.address || '爬｢爬ｾ爬歩ｦｾ'} | 爬ｫ爰金ｦｨ: {toBnDigits(c.branch_phone || company?.phone || '')}</p>
+                                                        <p className="text-xs font-bold text-[#8B0000] font-serif">।। এলাহী ভরসা ।।</p>
+                                                        <h2 className="text-2xl font-black text-[#8B0000] font-serif mt-1">{company?.name || cardData.shop_name || 'স্বর্ণালংকার জুয়েলার্স'}</h2>
+                                                        <p className="text-xs text-amber-950 font-bold">{company?.tagline || 'স্বর্ণ, রৌপ্য ও ডায়মন্ড অলংকারের নির্ভরযোগ্য প্রতিষ্ঠান'}</p>
+                                                        <p className="text-[10px] text-gray-600 mt-1">ঠিকানা: {c.branch_address || company?.address || 'ঢাকা'} | ফোন: {toBnDigits(c.branch_phone || company?.phone || '')}</p>
                                                         
                                                         <div className="inline-block mt-3 bg-[#8B0000] text-amber-100 font-bold text-xs px-4 py-0.5 rounded-full">
-                                                            爬ｬ爬ｾ爬ｰ爰財ｦｷ爬ｿ爬� 爬ｶ爰≒ｦｭ 爬ｹ爬ｾ爬ｲ爬籾ｦｾ爬､爬ｾ 爬霞ｧ錫ｦｸ爬ｬ 窶� {toBnDigits(year)}
+                                                            বার্ষিক শুভ হালখাতা উৎসব — {toBnDigits(year)}
                                                         </div>
 
                                                         <div className="my-4 p-3 bg-white rounded-xl border border-dashed border-amber-300 text-xs text-amber-950 font-serif">
-                                                            窶憫ｦｨ爬､爰≒ｦｨ 爬ｬ爬巵ｦｰ爰�ｦｰ 爬ｶ爰≒ｦｭ爰�ｦ壟ｧ財ｦ巵ｦｾ 爬� 爬�ｦｭ爬ｿ爬ｨ爬ｨ爰財ｦｦ爬ｨ爭､ 爬�ｦｪ爬ｨ爬ｾ爬ｰ 爬ｬ爬ｿ爬ｶ爰財ｦｬ爬ｾ爬ｸ 爬� 爬ｭ爬ｾ爬ｲ爰金ｦｬ爬ｾ爬ｸ爬ｾ爬� 爬�ｦｮ爬ｾ爬ｦ爰�ｦｰ 爬ｪ爬･爬壟ｦｲ爬ｾ爬ｰ 爬ｪ爰財ｦｰ爰�ｦｰ爬｣爬ｾ爭､窶�
+                                                            “নতুন বছরের শুভেচ্ছা ও অভিনন্দন। আপনার বিশ্বাস ও ভালোবাসাই আমাদের পথচলার প্রেরণা।”
                                                         </div>
                                                     </div>
 
                                                     <div className="text-[10px] text-gray-600 border-t border-amber-200 pt-2">
-                                                        <span>爬ｸ爰財ｦ･爬ｾ爬ｨ: {c.branch_address || company?.address} | 爬ｮ爬ｿ爬ｷ爰財ｦ游ｦｿ爬ｮ爰≒ｦ� 爬� 爬霞ｦｪ爬ｹ爬ｾ爬ｰ爰�ｦｰ 爬ｸ爬ｾ爬ｦ爬ｰ 爬ｨ爬ｿ爬ｮ爬ｨ爰財ｦ､爰財ｦｰ爬｣爭､</span>
+                                                        <span>স্থান: {c.branch_address || company?.address} | মিষ্টিমুখ ও উপহারের সাদর নিমন্ত্রণ।</span>
                                                     </div>
                                                 </div>
 
@@ -1323,30 +1323,30 @@ export default function Halkhata({
                                                     <div>
                                                         <div className="flex justify-between items-center pb-2 border-b-2 border-[#8B0000]">
                                                             <div>
-                                                                <h3 className="text-sm font-black text-[#8B0000] font-serif">爬ｹ爬ｾ爬ｲ爬籾ｦｾ爬､爬ｾ 爬ｹ爬ｿ爬ｸ爬ｾ爬ｬ 爬ｬ爬ｿ爬ｬ爬ｰ爬｣爰</h3>
-                                                                <p className="text-[10px] text-gray-500 font-mono">爬歩ｧ金ｦ｡: {toBnDigits(c.code)}</p>
+                                                                <h3 className="text-sm font-black text-[#8B0000] font-serif">হালখাতা হিসাব বিবরণী</h3>
+                                                                <p className="text-[10px] text-gray-500 font-mono">কোড: {toBnDigits(c.code)}</p>
                                                             </div>
                                                             <div className="text-right text-[10px] text-gray-600 font-bold">
-                                                                爬､爬ｾ爬ｰ爬ｿ爬�: {getBengaliFormattedDate()}
+                                                                তারিখ: {getBengaliFormattedDate()}
                                                             </div>
                                                         </div>
 
                                                         <div className="bg-amber-50/50 p-2 rounded-lg border border-amber-200 text-xs my-2">
-                                                            <p><strong>爬伶ｧ財ｦｰ爬ｾ爬ｹ爬歩ｧ�ｦｰ 爬ｨ爬ｾ爬ｮ:</strong> {c.name}</p>
-                                                            <p><strong>爬ｮ爰金ｦｬ爬ｾ爬�ｦｲ:</strong> {toBnDigits(c.phone)}</p>
+                                                            <p><strong>গ্রাহকের নাম:</strong> {c.name}</p>
+                                                            <p><strong>মোবাইল:</strong> {toBnDigits(c.phone)}</p>
                                                         </div>
 
                                                         <div className="grid grid-cols-3 gap-1.5 text-center text-[10.5px] mb-2">
                                                             <div className="bg-amber-50 p-1.5 rounded border border-amber-200">
-                                                                <span className="block text-gray-500 text-[9px]">爬ｮ爰金ｦ� 爬ｪ爬ｾ爬内ｦｨ爬ｾ</span>
+                                                                <span className="block text-gray-500 text-[9px]">মোট পাওনা</span>
                                                                 <span className="font-bold text-amber-900">{fmtTaka(tDue)}</span>
                                                             </div>
                                                             <div className="bg-emerald-50 p-1.5 rounded border border-emerald-200">
-                                                                <span className="block text-emerald-800 text-[9px]">爬ｮ爰金ｦ� 爬憫ｦｮ爬ｾ</span>
+                                                                <span className="block text-emerald-800 text-[9px]">মোট জমা</span>
                                                                 <span className="font-bold text-emerald-700">{fmtTaka(tPaid)}</span>
                                                             </div>
                                                             <div className="bg-rose-50 p-1.5 rounded border border-rose-200">
-                                                                <span className="block text-rose-700 text-[9px]">爬ｬ爬ｰ爰財ｦ､爬ｮ爬ｾ爬ｨ 爬ｬ爬歩ｧ�ｦｯ爬ｼ爬ｾ</span>
+                                                                <span className="block text-rose-700 text-[9px]">বর্তমান বকেয়া</span>
                                                                 <span className="font-black text-rose-700">{fmtTaka(bDue)}</span>
                                                             </div>
                                                         </div>
@@ -1354,33 +1354,33 @@ export default function Halkhata({
                                                         <table className="w-full text-[10px] border border-gray-300">
                                                             <thead>
                                                                 <tr className="bg-[#8B0000] text-amber-100 text-center font-bold">
-                                                                    <th className="p-1 border border-amber-800">爬､爬ｾ爬ｰ爬ｿ爬�</th>
-                                                                    <th className="p-1 border border-amber-800">爬ｬ爬ｿ爬ｬ爬ｰ爬｣</th>
-                                                                    <th className="p-1 border border-amber-800 text-right">爬憫ｦｮ爬ｾ (爰ｳ)</th>
-                                                                    <th className="p-1 border border-amber-800 text-right">爬籾ｦｰ爬� (爰ｳ)</th>
-                                                                    <th className="p-1 border border-amber-800 text-right">爬�ｦｬ爬ｶ爬ｿ爬ｷ爰財ｦ� (爰ｳ)</th>
+                                                                    <th className="p-1 border border-amber-800">তারিখ</th>
+                                                                    <th className="p-1 border border-amber-800">বিবরণ</th>
+                                                                    <th className="p-1 border border-amber-800 text-right">জমা (৳)</th>
+                                                                    <th className="p-1 border border-amber-800 text-right">খরচ (৳)</th>
+                                                                    <th className="p-1 border border-amber-800 text-right">অবশিষ্ট (৳)</th>
                                                                 </tr>
                                                             </thead>
                                                             <tbody className="divide-y divide-gray-200">
                                                                 <tr>
-                                                                    <td className="p-1 text-center font-mono text-gray-500">爬ｪ爰財ｦｰ爬ｾ爬ｰ爬ｮ爰財ｦｭ爬ｿ爬�</td>
-                                                                    <td className="p-1">爬ｪ爰もｦｰ爰財ｦｬ爰�ｦｰ 爬ｬ爬歩ｧ�ｦｯ爬ｼ爬ｾ 爬憫ｧ�ｦｰ</td>
-                                                                    <td className="p-1 text-right">窶�</td>
+                                                                    <td className="p-1 text-center font-mono text-gray-500">প্রারম্ভিক</td>
+                                                                    <td className="p-1">পূর্বের বকেয়া জের</td>
+                                                                    <td className="p-1 text-right">—</td>
                                                                     <td className="p-1 text-right font-bold">{fmtTaka(prevDue)}</td>
                                                                     <td className="p-1 text-right font-bold">{fmtTaka(prevDue)}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="p-1 text-center font-mono text-gray-500">{toBnDigits(year)}</td>
-                                                                    <td className="p-1">爬壟ｦｲ爬､爬ｿ 爬ｬ爬巵ｦｰ爰�ｦｰ 爬�ｦｲ爬もｦ歩ｦｾ爬ｰ 爬歩ｧ財ｦｰ爬ｯ爬ｼ</td>
-                                                                    <td className="p-1 text-right">窶�</td>
+                                                                    <td className="p-1">চলতি বছরের অলংকার ক্রয়</td>
+                                                                    <td className="p-1 text-right">—</td>
                                                                     <td className="p-1 text-right font-bold">{fmtTaka(newPurch)}</td>
                                                                     <td className="p-1 text-right font-bold">{fmtTaka(tDue)}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="p-1 text-center font-mono text-gray-500">{toBnDigits(year)}</td>
-                                                                    <td className="p-1">爬ｪ爬ｰ爬ｿ爬ｶ爰金ｦｧ 爬憫ｦｮ爬ｾ</td>
+                                                                    <td className="p-1">পরিশোধ জমা</td>
                                                                     <td className="p-1 text-right font-bold text-emerald-700">{fmtTaka(curDeposit)}</td>
-                                                                    <td className="p-1 text-right">窶�</td>
+                                                                    <td className="p-1 text-right">—</td>
                                                                     <td className="p-1 text-right font-bold">{fmtTaka(bDue)}</td>
                                                                 </tr>
                                                             </tbody>
@@ -1388,9 +1388,9 @@ export default function Halkhata({
                                                     </div>
 
                                                     <div className="pt-3 border-t border-dashed border-gray-400 flex justify-between items-end text-[10px]">
-                                                        <div className="border-t border-gray-500 w-28 text-center pt-1">爬伶ｧ財ｦｰ爬ｾ爬ｹ爬歩ｧ�ｦｰ 爬ｸ爰財ｦｬ爬ｾ爬歩ｧ財ｦｷ爬ｰ</div>
-                                                        <div className="text-[#8B0000] font-bold">笘� 爬�ｦｨ爰≒ｦｮ爰金ｦｦ爬ｿ爬､ 爬ｸ爬ｿ爬ｲ 笘�</div>
-                                                        <div className="border-t border-gray-500 w-32 text-center pt-1">爬歩ｦｰ爰財ｦ､爰�ｦｪ爬歩ｧ財ｦｷ爰�ｦｰ 爬ｸ爰財ｦｬ爬ｾ爬歩ｧ財ｦｷ爬ｰ</div>
+                                                        <div className="border-t border-gray-500 w-28 text-center pt-1">গ্রাহকের স্বাক্ষর</div>
+                                                        <div className="text-[#8B0000] font-bold">★ অনুমোদিত সিল ★</div>
+                                                        <div className="border-t border-gray-500 w-32 text-center pt-1">কর্তৃপক্ষের স্বাক্ষর</div>
                                                     </div>
                                                 </div>
                                             </div>

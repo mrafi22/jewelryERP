@@ -238,7 +238,7 @@ export default function Index({ purchases, suppliers = [], branches = [], filter
 
                 {/* Purchases Table Card */}
                 <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-4 pb-12 min-h-[350px]">
-                    <div className="overflow-x-auto min-h-[320px] pb-40">
+                    <div className="overflow-x-visible min-h-[320px] pb-40">
                         <table className="w-full text-xs text-left min-w-[900px]">
                             <thead>
                                 <tr className="bg-[#e68a1d] text-white">

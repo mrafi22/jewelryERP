@@ -39,7 +39,6 @@ export const translations = {
         fullName: "Full Name",
         emailAddress: "Email / Gmail Address",
         contactPhoneNumber: "Contact Phone Number",
-        saveChanges: "Save Changes",
         saved: "Saved!",
         changePassword: "Change Password",
         currentPassword: "Current Password",
@@ -295,7 +294,6 @@ export const translations = {
         stockWeight: "Stock Weight",
         stockQty: "Stock Qty",
         totalItems: "Total Items",
-        artisanHolding: "Artisan Holding",
         vaultMetalJewelry: "Vault Metal & Jewelry",
         allPurities: "All Purities",
         allMetals: "All Metals",
@@ -431,7 +429,6 @@ export const translations = {
         fullName: "পূর্ণ নাম",
         emailAddress: "ইমেইল / জিমেইল ঠিকানা",
         contactPhoneNumber: "যোগাযোগের ফোন নম্বর",
-        saveChanges: "পরিবর্তন সংরক্ষণ করুন",
         saved: "সংরক্ষিত হয়েছে!",
         changePassword: "পাসওয়ার্ড পরিবর্তন",
         currentPassword: "বর্তমান পাসওয়ার্ড",
@@ -687,7 +684,6 @@ export const translations = {
         stockWeight: "স্টকের ওজন",
         stockQty: "স্টক পরিমাণ",
         totalItems: "মোট আইটেম",
-        artisanHolding: "কারিগরদের নিকট মজুদ",
         vaultMetalJewelry: "ভল্ট মেটাল ও গহনা",
         allPurities: "সকল ক্যারেট/বিশুদ্ধতা",
         allMetals: "সকল ধাতু",
@@ -822,9 +818,7 @@ export const EN_TO_BN_PHRASES = {
     "Sales": "বিক্রয়",
     "Purchase": "ক্রয়",
     "Purchases": "ক্রয়সমূহ",
-    "Custom Orders": "কাস্টম অর্ডার",
     "Order": "অর্ডার",
-    "Orders": "অর্ডার",
     "Mortgage": "বন্ধক / বন্ধকী",
     "Mortgages": "বন্ধকসমূহ",
     "Production": "কারখানা / উৎপাদন",
@@ -865,8 +859,6 @@ export const EN_TO_BN_PHRASES = {
     "Opening Accounts": "প্রারম্ভিক হিসাব",
     "Account Config": "হিসাব কনফিগারেশন",
     "Invoice Settings": "ইনভয়েস সেটিংস",
-    "Print Labels": "লেবেল প্রিন্ট",
-    "Product Categories": "পণ্য ক্যাটাগরি",
     "Metal Prices": "ধাতুর দর",
     "Metal Price": "ধাতুর দর",
     "Salary Payments": "বেতন পেমেন্ট",
@@ -876,7 +868,6 @@ export const EN_TO_BN_PHRASES = {
     "Mortgage Details": "বন্ধকের বিবরণ",
     "Mortgage Payments": "বন্ধক পেমেন্ট",
     "Mortgage Customers": "বন্ধকী গ্রাহকগণ",
-    "Customer Orders": "কাস্টমার অর্ডার",
     "Custom Orders": "কাস্টম অর্ডার",
     "Production Status": "উৎপাদনের অবস্থা",
     "Production List": "উৎপাদন তালিকা",
@@ -890,7 +881,6 @@ export const EN_TO_BN_PHRASES = {
     "Due Collection": "বকেয়া আদায়",
     "Wholesale Sales": "পাইকারি বিক্রয়",
     "Wholesales": "পাইকারি বিক্রয়",
-    "Wholesale": "পাইকারি বিক্রয়",
     "Purchase Returns": "ক্রয় ফেরতসমূহ",
     "Purchase Payments": "ক্রয় পেমেন্টসমূহ",
     "Accounts Report": "হিসাবের রিপোর্ট",
@@ -902,21 +892,15 @@ export const EN_TO_BN_PHRASES = {
     "Artisan Report": "কারিগর রিপোর্ট",
     "Mortgage Report": "বন্ধকী রিপোর্ট",
     "User Permissions": "ব্যবহারকারী অনুমতি",
-    "Branch": "শাখা",
-    "Branches": "শাখাসমূহ",
-    "Staff": "স্টাফ / কর্মী",
     "Attendance": "উপস্থিতি",
     "Payroll": "পে-রোল",
     "Cheques": "চেকসমূহ",
     "Customers": "গ্রাহকগণ",
     "Suppliers": "সরবরাহকারীগণ",
-    "Artisans": "কারিগরগণ",
-    "Product List": "পণ্য তালিকা",
     "Sales List": "বিক্রয় তালিকা",
     "Purchase List": "ক্রয় তালিকা",
     "Mortgage List": "বন্ধক তালিকা",
     "Order List": "অর্ডার তালিকা",
-    "New Order": "নতুন অর্ডার",
     "Assign Order": "অর্ডার অর্পণ",
     "Artisan Payment": "কারিগর পেমেন্ট",
     "Add Wholesale": "পাইকারি বিক্রয় যোগ করুন",
@@ -926,14 +910,12 @@ export const EN_TO_BN_PHRASES = {
     "Add Sale": "বিক্রয় যোগ করুন",
     "New Sale": "নতুন বিক্রয়",
     "Add Purchase": "ক্রয় যোগ করুন",
-    "Add Product": "পণ্য যোগ করুন",
     "Add Customer": "গ্রাহক যোগ করুন",
     "Add Supplier": "সরবরাহকারী যোগ করুন",
     "Add Artisan": "কারিগর যোগ করুন",
     "Add Mortgage": "বন্ধক যোগ করুন",
     "Add Production": "উৎপাদন যোগ করুন",
     "Add New": "নতুন যোগ করুন",
-    "Add Item": "আইটেম যোগ করুন",
     "Add Item Card": "আইটেম কার্ড যোগ করুন",
     "Remove Card": "কার্ড মুছুন",
     "Remove Item": "আইটেম মুছুন",
@@ -941,20 +923,14 @@ export const EN_TO_BN_PHRASES = {
     "Quick Add Customer": "গ্রাহক যোগ করুন",
     "Quick Add Supplier": "সরবরাহকারী যোগ করুন",
     "Quick Add Product": "পণ্য যোগ করুন",
-    "Record Payment": "পেমেন্ট রেকর্ড করুন",
     "Give Payment": "পেমেন্ট দিন",
     "Save Artisan": "কারিগর সংরক্ষণ করুন",
-    "Save Customer": "গ্রাহক সংরক্ষণ করুন",
-    "Save Supplier": "সরবরাহকারী সংরক্ষণ করুন",
     "Save Product": "পণ্য সংরক্ষণ করুন",
-    "Save Changes": "পরিবর্তন সংরক্ষণ করুন",
-    "Complete Sale": "বিক্রয় সম্পন্ন করুন",
     "Save Purchase": "ক্রয় সংরক্ষণ করুন",
     "Save Order": "অর্ডার সংরক্ষণ করুন",
     "Back to Purchase List": "ক্রয় তালিকায় ফিরে যান",
     "Back to Sales List": "বিক্রয় তালিকায় ফিরে যান",
     "Back to Order List": "অর্ডার তালিকায় ফিরে যান",
-    "Back to List": "তালিকায় ফিরে যান",
     "Export Report": "রিপোর্ট এক্সপোর্ট",
     "Export Excel": "এক্সেল এক্সপোর্ট",
     "Print Invoice": "ইনভয়েস প্রিন্ট",
@@ -966,11 +942,9 @@ export const EN_TO_BN_PHRASES = {
     "Add Custom Item": "কাস্টম আইটেম যোগ করুন",
 
     // Table Headers & Labels
-    "Invoice #": "ইনভয়েস নং",
     "Invoice No": "ইনভয়েস নং",
     "Invoice Number": "ইনভয়েস নম্বর",
     "Payment #": "পেমেন্ট নং",
-    "Order #": "অর্ডার নং",
     "Order No": "অর্ডার নং",
     "Customer": "গ্রাহক",
     "Customer Name": "গ্রাহকের নাম",
@@ -979,7 +953,6 @@ export const EN_TO_BN_PHRASES = {
     "Customer Address": "গ্রাহকের ঠিকানা",
     "Supplier": "সরবরাহকারী",
     "Supplier Name": "সরবরাহকারীর নাম",
-    "Company Name": "কোম্পানির নাম",
     "Artisan": "কারিগর",
     "Artisan Name": "কারিগরের নাম",
     "Branch": "শাখা",
@@ -989,25 +962,15 @@ export const EN_TO_BN_PHRASES = {
     "Main branch": "প্রধান শাখা",
     "Main": "প্রধান",
     "MAIN": "প্রধান",
-    "Head Office": "প্রধান কার্যালয়",
     "HEAD OFFICE": "প্রধান কার্যালয়",
     "Head office": "প্রধান কার্যালয়",
     "Active Branch": "সক্রিয় শাখা",
-    "Select Branch": "শাখা নির্বাচন করুন",
-    "All Branches": "সকল শাখা",
     "Receiving Branch": "গ্রহণকারী শাখা",
     "Assigned Artisan": "অর্পিত কারিগর",
     "Product": "পণ্য",
     "Product Name": "পণ্যের নাম",
-    "Product Name *": "পণ্যের নাম *",
-    "Product Details": "পণ্যের বিবরণ",
-    "Add Product": "পণ্য যোগ করুন",
-    "Edit Product": "পণ্য সম্পাদনা",
     "Product List": "পণ্য তালিকা",
     "Product Categories": "পণ্য ক্যাটাগরি",
-    "Add Category": "ক্যাটাগরি যোগ করুন",
-    "Edit Category": "ক্যাটাগরি সম্পাদনা",
-    "Save Category": "ক্যাটাগরি সংরক্ষণ করুন",
     "Update Category": "ক্যাটাগরি আপডেট করুন",
     "Print Labels": "লেবেল প্রিন্ট",
     "Print Label": "লেবেল প্রিন্ট",
@@ -1016,15 +979,10 @@ export const EN_TO_BN_PHRASES = {
     "Category": "ক্যাটাগরি",
     "Category *": "ক্যাটাগরি *",
     "Categories": "ক্যাটাগরিসমূহ",
-    "Category Details": "ক্যাটাগরির বিবরণ",
-    "Category Name": "ক্যাটাগরির নাম",
-    "Category Name *": "ক্যাটাগরির নাম *",
-    "Parent Category": "প্যারেন্ট ক্যাটাগরি",
     "Parent": "প্যারেন্ট",
     "Sub-categories": "সাব-ক্যাটাগরি",
     "Subcategories": "সাব-ক্যাটাগরি",
     "Root category": "প্রধান ক্যাটাগরি",
-    "None (Root Category)": "কোনোটি নয় (প্রধান ক্যাটাগরি)",
     "Weight/vori": "ভরি",
     "Weight/gm": "গ্রাম",
     "Weight Details": "ওজনের বিবরণ",
@@ -1035,27 +993,16 @@ export const EN_TO_BN_PHRASES = {
     "In-stock": "স্টক",
     "Type": "ধাতু",
     "Price": "মূল্য",
-    "Ready Stock": "রেডি স্টক",
-    "Order Stock": "অর্ডার স্টক",
     "Barcode / Code": "বারকোড / কোড",
     "Supplier / Brand": "সরবরাহকারী / ব্র্যান্ড",
-    "Select Category": "ক্যাটাগরি নির্বাচন করুন",
     "Select Supplier": "সরবরাহকারী নির্বাচন করুন",
     "Select Metal": "ধাতু নির্বাচন করুন",
-    "Select Metal Type": "ধাতুর ধরন নির্বাচন করুন",
     "Select Purity": "ক্যারেট নির্বাচন করুন",
-    "All Categories": "সকল ক্যাটাগরি",
-    "All Metals": "সকল ধাতু",
     "M.C Type": "মজুরির ধরন",
     "Mk. Charge": "মজুরি চার্জ",
     "Mk. Charge *": "মজুরি চার্জ *",
     "VAT %": "ভ্যাট %",
     "Unit": "একক",
-    "Barcode": "বারকোড",
-    "Gold": "স্বর্ণ",
-    "Silver": "রুপা",
-    "Platinum": "প্লাটিনাম",
-    "Diamond": "হীরা",
     "Mixed": "মিশ্র",
     "gold": "স্বর্ণ",
     "silver": "রুপা",
@@ -1065,23 +1012,17 @@ export const EN_TO_BN_PHRASES = {
     "Back to List": "তালিকায় ফিরে যান",
     "Scan or type...": "স্ক্যান বা লিখুন...",
     "e.g. 22K Gold Bridal Necklace": "যেমন: ২২ ক্যারেট ব্রাইডাল নেকলেস",
-    "e.g. Necklaces, Rings, Bangles": "যেমন: নেকলেস, আংটি, বালা",
-    "Add New Supplier": "নতুন সরবরাহকারী যোগ করুন",
     "Rate / Vori": "দর / ভরি",
     "% of Price": "% মূল্য",
-    "Photo": "ছবি",
     "There are validation errors in this row. Please check required fields.": "এই সারিতে কিছু তথ্য অসম্পূর্ণ রয়েছে। প্রয়োজনীয় ঘরগুলো পূরণ করুন।",
-    "Saving...": "সংরক্ষণ করা হচ্ছে...",
     "Update Product": "পণ্য আপডেট করুন",
     "Company Name": "কোম্পানির নাম",
     "Contact Person Name": "যোগাযোগের ব্যক্তির নাম",
-    "NID Number": "জাতীয় পরিচয়পত্র (এনআইডি) নম্বর",
     "Save Supplier": "সরবরাহকারী সংরক্ষণ করুন",
     "Charges & Wastage": "চার্জ ও অপচয়",
     "Making Charge Type": "মজুরির ধরন",
     "Making Charge Value": "মজুরির পরিমাণ",
     "No products in the list. Search and click \"+ Add\" above.": "তালিকায় কোনো পণ্য নেই। উপরে সার্চ করে '+ Add' ক্লিক করুন।",
-    "Product Code": "পণ্য কোড",
     "Label": "লেবেল",
     "Labels": "লেবেল",
     "Weights": "ওজন",
@@ -1090,14 +1031,8 @@ export const EN_TO_BN_PHRASES = {
     "MC:": "মজুরি:",
     "Gross:": "মোট:",
     "Net:": "নিট:",
-    "Stone:": "পাথর:",
     "Metal:": "ধাতু:",
     "No Products Selected": "কোনো পণ্য নির্বাচন করা হয়নি",
-    "Leave empty to create a root-level category.": "প্রধান ক্যাটাগরি তৈরি করতে ফাঁকা রাখুন।",
-    "Vori": "ভরি",
-    "Ana": "আনা",
-    "Roti": "রতি",
-    "Point": "পয়েন্ট",
     "View Details": "বিবরণ দেখুন",
     "Search by name, SKU, barcode...": "নাম, এসকেইউ বা বারকোড দিয়ে খুঁজুন...",
     "No products found.": "কোনো পণ্য পাওয়া যায়নি।",
@@ -1117,7 +1052,6 @@ export const EN_TO_BN_PHRASES = {
     "Net Weight": "নিট ওজন",
     "Stone Weight": "পাথরের ওজন",
     "Gross Wt (g)": "মোট ওজন (গ্রাম)",
-    "Stone Wt (g)": "পাথর (গ্রাম)",
     "Net Wt (g)": "নিট ওজন (গ্রাম)",
     "Rate / gm (BDT)": "দর/গ্রাম (টাকা)",
     "Rate / Vori (BDT)": "দর/ভরি (টাকা)",
@@ -1188,8 +1122,6 @@ export const EN_TO_BN_PHRASES = {
     "Date *": "তারিখ *",
     "Add Product": "পণ্য যোগ করুন",
     "Save Customer": "গ্রাহক সংরক্ষণ করুন",
-    "Add New Customer": "নতুন গ্রাহক যোগ করুন",
-    "Add New Product": "নতুন পণ্য যোগ করুন",
     "Search jewelry by name or SKU...": "পণ্যের নাম বা এসকেইউ দিয়ে খুঁজুন...",
     "Opening Balance (BDT)": "প্রারম্ভিক ব্যালেন্স (টাকা)",
     "Credit Limit (BDT)": "ক্রেডিট লিমিট (টাকা)",
@@ -1215,7 +1147,6 @@ export const EN_TO_BN_PHRASES = {
     "Jewelry Specifications": "গহনার বিবরণ",
     "Pricing & Advance Payment": "মূল্য ও অগ্রিম পেমেন্ট",
     "Customer & Order Status": "গ্রাহক ও অর্ডারের অবস্থা",
-    "Order Status": "অর্ডারের অবস্থা",
     "New Order": "নতুন অর্ডার",
     "Assigned": "নিয়োগকৃত",
     "In Production": "উৎপাদনে রয়েছে",
@@ -1232,8 +1163,6 @@ export const EN_TO_BN_PHRASES = {
     "Payment Date": "পেমেন্টের তারিখ",
     "Sale Date": "বিক্রয়ের তারিখ",
     "Purchase Date": "ক্রয়ের তারিখ",
-    "Order Date": "অর্ডারের তারিখ",
-    "Delivery Date": "ডেলিভারি তারিখ",
     "Date": "তারিখ",
     "Status": "অবস্থা",
     "Action": "অ্যাকশন",
@@ -1263,8 +1192,6 @@ export const EN_TO_BN_PHRASES = {
     "Unpaid": "অপরিশোধিত",
     "Partial": "আংশিক",
     "Due": "বাকি",
-    "Active": "সক্রিয়",
-    "Inactive": "নিষ্ক্রিয়",
     "Pending": "অপেক্ষমাণ",
     "Completed": "সম্পন্ন",
     "Delivered": "ডেলিভারি হয়েছে",
@@ -1292,7 +1219,6 @@ export const EN_TO_BN_PHRASES = {
     "Total POS Sale": "মোট পিওএস বিক্রয়",
     "POS Sales Return": "পিওএস বিক্রয় ফেরত",
     "Total Customer Order": "মোট কাস্টমার অর্ডার",
-    "Customer Orders": "কাস্টমার অর্ডার",
     "Sale Due (POS+CO)": "বিক্রয় বকেয়া (পিওএস+অর্ডার)",
     "Total Purchase": "মোট ক্রয়",
     "Purchase Return": "ক্রয় ফেরত",
@@ -1301,26 +1227,14 @@ export const EN_TO_BN_PHRASES = {
     "Stock Valuation": "স্টক মূল্যায়ন",
     "Stock Valuation (Metal)": "স্টক মূল্যায়ন (ধাতু)",
     "Inventory & Stock Valuation Report": "ইনভেন্টরি ও স্টক মূল্যায়ন রিপোর্ট",
-    "Inventory Valuation Report": "ইনভেন্টরি মূল্যায়ন রিপোর্ট",
     "Stock Weight": "স্টকের ওজন",
     "Stock Qty": "স্টক পরিমাণ",
     "Total Items": "মোট আইটেম",
     "Artisan Holding": "কারিগরদের নিকট মজুদ",
-    "Vault Metal & Jewelry": "ভল্ট মেটাল ও গহনা",
-    "Vault Secured": "ভল্ট সুরক্ষিত",
     "Valuation": "মূল্যায়ন",
     "All Purities": "সকল ক্যারেট/বিশুদ্ধতা",
     "All Metals": "সকল ধাতু",
     "No inventory items found": "কোনো ইনভেন্টরি আইটেম পাওয়া যায়নি",
-    "28 Invoices": "২৮ টি মেমো",
-    "3 Returned Items": "৩ টি ফেরত",
-    "15 Custom Orders": "১৫ টি অর্ডার",
-    "154 Custom Orders": "১৫৪ টি কাস্টম অর্ডার",
-    "Total Receivable Due": "গ্রাহকের বকেয়া প্রাপ্য",
-    "Raw Metal & Jewelry": "কাঁচা ধাতু ও তৈরি গহনা",
-    "Supplier Returns": "মহাজন ফেরত",
-    "Payables Outstanding": "মহাজন দেনা",
-    "Cash In Vault": "ভল্টে নগদ স্থিতি",
     "Total Payments Recorded": "মোট সংরক্ষিত পেমেন্ট",
     "Total Amount Paid": "মোট পরিশোধিত অর্থ",
     "Paid Today": "আজকের পরিশোধ",
@@ -1396,11 +1310,8 @@ export const EN_TO_BN_PHRASES = {
     "Next": "পরবর্তী",
     "Save": "সংরক্ষণ",
     "Cancel": "বাতিল",
-    "Delete": "মুছে ফেলুন",
     "Edit": "সম্পাদনা",
     "View": "দেখুন",
-    "Filter": "ফিল্টার",
-    "Reset": "রিসেট",
     "General Payment": "সাধারণ পেমেন্ট",
     "None (General Wage Payment)": "কোনোটি নয় (সাধারণ মজুরি পেমেন্ট)",
     "Link to Custom Order (Optional)": "কাস্টম অর্ডারের সাথে যুক্ত করুন (ঐচ্ছিক)",
@@ -1544,7 +1455,6 @@ export const EN_TO_BN_PHRASES = {
     "Preview Barcode": "বারকোড প্রিভিউ",
 
     // Sales & Orders
-    "Sales Invoice": "বিক্রয় ইনভয়েস",
     "Add New Sale": "নতুন বিক্রয় যোগ করুন",
     "POS Register": "পিওএস রেজিস্টার",
     "Select Branch": "শাখা নির্বাচন করুন",
@@ -1562,7 +1472,6 @@ export const EN_TO_BN_PHRASES = {
     "Invoice Note": "ইনভয়েস নোট",
     "Terms & Conditions": "শর্তাবলী",
     "Download Invoice": "ইনভয়েস ডাউনলোড",
-    "Full Paid": "সম্পূর্ণ পরিশোধিত",
     "Partially Paid": "আংশিক পরিশোধিত",
     "Order Information": "অর্ডারের তথ্য",
     "Assign Craftsman": "কারিগর অর্পণ করুন",
@@ -1606,7 +1515,6 @@ export const EN_TO_BN_PHRASES = {
     "Bill No": "বিল নং",
     "Purchase Status": "ক্রয়ের অবস্থা",
     "Receive Status": "গ্রহণের অবস্থা",
-    "Received": "গৃহীত",
     "Ordered": "অর্ডারকৃত",
     "Mortgage Information": "বন্ধকের তথ্য",
     "Collateral Details": "বন্ধকী পণ্যের বিবরণ",
@@ -1928,9 +1836,11 @@ export const EN_TO_BN_LOWER = Object.entries(EN_TO_BN_PHRASES).reduce((acc, [en,
     return acc;
 }, {});
 
-// Inverse map for converting Bengali back to English
+// Inverse map for converting Bengali back to English (preserve first/canonical casing)
 export const BN_TO_EN_PHRASES = Object.entries(EN_TO_BN_PHRASES).reduce((acc, [en, bn]) => {
-    acc[bn] = en;
+    if (!acc[bn]) {
+        acc[bn] = en;
+    }
     return acc;
 }, {});
 
@@ -1939,9 +1849,44 @@ export const BN_TO_EN_LOWER = Object.entries(BN_TO_EN_PHRASES).reduce((acc, [bn,
     return acc;
 }, {});
 
-// Sorted arrays of keys for phrase translation
-const SORTED_EN_KEYS = Object.keys(EN_TO_BN_PHRASES).sort((a, b) => b.length - a.length);
-const SORTED_BN_KEYS = Object.keys(BN_TO_EN_PHRASES).sort((a, b) => b.length - a.length);
+function escapeRegExp(str) {
+    return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function buildBoundaryRegex(phrase, isBengaliSource) {
+    const escaped = escapeRegExp(phrase);
+    if (isBengaliSource) {
+        const startsBn = /[\u0980-\u09FF]/.test(phrase[0]);
+        const endsBn = /[\u0980-\u09FF]/.test(phrase[phrase.length - 1]);
+        const prefix = startsBn ? '(?<![\\u0980-\\u09FF])' : '';
+        const suffix = endsBn ? '(?![\\u0980-\\u09FF])' : '';
+        return new RegExp(`${prefix}${escaped}${suffix}`, 'g');
+    }
+    const startsWord = /[A-Za-z0-9_]/.test(phrase[0]);
+    const endsWord = /[A-Za-z0-9_]/.test(phrase[phrase.length - 1]);
+    const prefix = startsWord ? '(?<![A-Za-z0-9_])' : '';
+    const suffix = endsWord ? '(?![A-Za-z0-9_])' : '';
+    return new RegExp(`${prefix}${escaped}${suffix}`, 'g');
+}
+
+// Precompiled boundary-safe phrase matchers sorted longest-first
+const EN_BOUNDARY_MATCHERS = Object.keys(EN_TO_BN_PHRASES)
+    .filter((k) => k.length > 2)
+    .sort((a, b) => b.length - a.length)
+    .map((phrase) => ({
+        phrase,
+        regex: buildBoundaryRegex(phrase, false),
+        replacement: EN_TO_BN_PHRASES[phrase],
+    }));
+
+const BN_BOUNDARY_MATCHERS = Object.keys(BN_TO_EN_PHRASES)
+    .filter((k) => k.length > 2)
+    .sort((a, b) => b.length - a.length)
+    .map((phrase) => ({
+        phrase,
+        regex: buildBoundaryRegex(phrase, true),
+        replacement: BN_TO_EN_PHRASES[phrase],
+    }));
 
 function shouldSkipElement(element) {
     if (!element || !element.tagName) return true;
@@ -1953,13 +1898,66 @@ function shouldSkipElement(element) {
     if (tag === 'INPUT' || tag === 'TEXTAREA') {
         return true;
     }
-    if (element.hasAttribute && element.hasAttribute('data-no-translate')) {
+    if ((element.hasAttribute && element.hasAttribute('data-no-translate')) || (element.closest && element.closest('[data-no-translate]'))) {
         return true;
     }
     if (element.isContentEditable) {
         return true;
     }
     return false;
+}
+
+function translateDomString(rawVal, lang, isPlaceholder = false) {
+    let val = rawVal;
+
+    if (lang === 'bn') {
+        if (!isPlaceholder && !/[a-zA-Z0-9]/.test(val)) {
+            return val;
+        }
+        const trimmed = val.trim();
+        const lowerTrimmed = trimmed.toLowerCase();
+        if (EN_TO_BN_PHRASES[trimmed]) {
+            val = isPlaceholder ? EN_TO_BN_PHRASES[trimmed] : val.replace(trimmed, EN_TO_BN_PHRASES[trimmed]);
+        } else if (EN_TO_BN_LOWER[lowerTrimmed]) {
+            val = isPlaceholder ? EN_TO_BN_LOWER[lowerTrimmed] : val.replace(trimmed, EN_TO_BN_LOWER[lowerTrimmed]);
+        } else {
+            for (const { phrase, regex, replacement } of EN_BOUNDARY_MATCHERS) {
+                if (val.includes(phrase)) {
+                    val = val.replace(regex, replacement);
+                }
+            }
+        }
+        if (isPlaceholder && (val === '0.00' || val === '0')) {
+            return '০';
+        }
+        if (/[0-9]/.test(val)) {
+            val = val.replace(/[0-9]/g, d => BN_DIGITS[d]);
+        }
+        return val;
+    }
+
+    // English mode
+    if (isPlaceholder || /[\u0980-\u09FF]/.test(val)) {
+        const trimmed = val.trim();
+        if (BN_TO_EN_PHRASES[trimmed]) {
+            val = isPlaceholder ? BN_TO_EN_PHRASES[trimmed] : val.replace(trimmed, BN_TO_EN_PHRASES[trimmed]);
+        } else if (BN_TO_EN_LOWER[trimmed]) {
+            val = isPlaceholder ? BN_TO_EN_LOWER[trimmed] : val.replace(trimmed, BN_TO_EN_LOWER[trimmed]);
+        } else {
+            for (const { phrase, regex, replacement } of BN_BOUNDARY_MATCHERS) {
+                if (val.includes(phrase)) {
+                    val = val.replace(regex, replacement);
+                }
+            }
+        }
+    }
+    if (isPlaceholder && (val === '০' || val === '০.০০')) {
+        return '0';
+    }
+    if (/[০-৯]/.test(val)) {
+        val = val.replace(/[০-৯]/g, d => EN_DIGITS[d] || d);
+    }
+    return val;
 }
 
 function processDomTranslation(root, lang) {
@@ -1984,104 +1982,23 @@ function processDomTranslation(root, lang) {
 
     let currentNode = walker.nextNode();
     while (currentNode) {
-        let val = currentNode.nodeValue;
-
-        if (lang === 'bn') {
-            // Only process if there are ASCII characters or numbers to convert
-            if (/[a-zA-Z0-9]/.test(val)) {
-                const trimmed = val.trim();
-                const lowerTrimmed = trimmed.toLowerCase();
-                if (EN_TO_BN_PHRASES[trimmed]) {
-                    val = val.replace(trimmed, EN_TO_BN_PHRASES[trimmed]);
-                } else if (EN_TO_BN_LOWER[lowerTrimmed]) {
-                    val = val.replace(trimmed, EN_TO_BN_LOWER[lowerTrimmed]);
-                } else {
-                    for (const enPhrase of SORTED_EN_KEYS) {
-                        if (enPhrase.length > 2 && val.includes(enPhrase)) {
-                            val = val.split(enPhrase).join(EN_TO_BN_PHRASES[enPhrase]);
-                        }
-                    }
-                }
-                // Convert digits 0-9 -> ০-৯
-                if (/[0-9]/.test(val)) {
-                    val = val.replace(/[0-9]/g, d => BN_DIGITS[d]);
-                }
-            }
-        } else {
-            // Only process if there are Bengali characters or numbers to convert
-            if (/[\u0980-\u09FF]/.test(val)) {
-                const trimmed = val.trim();
-                if (BN_TO_EN_PHRASES[trimmed]) {
-                    val = val.replace(trimmed, BN_TO_EN_PHRASES[trimmed]);
-                } else if (BN_TO_EN_LOWER[trimmed]) {
-                    val = val.replace(trimmed, BN_TO_EN_LOWER[trimmed]);
-                } else {
-                    for (const bnPhrase of SORTED_BN_KEYS) {
-                        if (bnPhrase.length > 2 && val.includes(bnPhrase)) {
-                            val = val.split(bnPhrase).join(BN_TO_EN_PHRASES[bnPhrase]);
-                        }
-                    }
-                }
-                // Convert digits ০-৯ -> 0-9
-                if (/[০-৯]/.test(val)) {
-                    val = val.replace(/[০-৯]/g, d => EN_DIGITS[d] || d);
-                }
-            }
+        const translated = translateDomString(currentNode.nodeValue, lang, false);
+        if (currentNode.nodeValue !== translated) {
+            currentNode.nodeValue = translated;
         }
-
-        if (currentNode.nodeValue !== val) {
-            currentNode.nodeValue = val;
-        }
-
         currentNode = walker.nextNode();
     }
 
     // 2. Process Input Placeholders
     const inputsWithPlaceholders = root.querySelectorAll ? root.querySelectorAll('input[placeholder], textarea[placeholder]') : [];
     inputsWithPlaceholders.forEach(el => {
-        if (el.hasAttribute && el.hasAttribute('data-no-translate')) return;
-        let currentPh = el.getAttribute('placeholder');
+        if ((el.hasAttribute && el.hasAttribute('data-no-translate')) || (el.closest && el.closest('[data-no-translate]'))) return;
+        const currentPh = el.getAttribute('placeholder');
         if (!currentPh) return;
-
-        if (lang === 'bn') {
-            const trimmed = currentPh.trim();
-            const lower = trimmed.toLowerCase();
-            if (EN_TO_BN_PHRASES[trimmed]) {
-                currentPh = EN_TO_BN_PHRASES[trimmed];
-            } else if (EN_TO_BN_LOWER[lower]) {
-                currentPh = EN_TO_BN_LOWER[lower];
-            } else {
-                for (const enPhrase of SORTED_EN_KEYS) {
-                    if (enPhrase.length > 2 && currentPh.includes(enPhrase)) {
-                        currentPh = currentPh.split(enPhrase).join(EN_TO_BN_PHRASES[enPhrase]);
-                    }
-                }
-            }
-            if (currentPh === '0.00' || currentPh === '0') {
-                currentPh = '০';
-            } else if (/[0-9]/.test(currentPh)) {
-                currentPh = currentPh.replace(/[0-9]/g, d => BN_DIGITS[d]);
-            }
-        } else {
-            const trimmed = currentPh.trim();
-            if (BN_TO_EN_PHRASES[trimmed]) {
-                currentPh = BN_TO_EN_PHRASES[trimmed];
-            } else if (BN_TO_EN_LOWER[trimmed]) {
-                currentPh = BN_TO_EN_LOWER[trimmed];
-            } else {
-                for (const bnPhrase of SORTED_BN_KEYS) {
-                    if (bnPhrase.length > 2 && currentPh.includes(bnPhrase)) {
-                        currentPh = currentPh.split(bnPhrase).join(BN_TO_EN_PHRASES[bnPhrase]);
-                    }
-                }
-            }
-            if (currentPh === '০' || currentPh === '০.০০') {
-                currentPh = '0';
-            } else if (/[০-৯]/.test(currentPh)) {
-                currentPh = currentPh.replace(/[০-৯]/g, d => EN_DIGITS[d] || d);
-            }
+        const translatedPh = translateDomString(currentPh, lang, true);
+        if (currentPh !== translatedPh) {
+            el.setAttribute('placeholder', translatedPh);
         }
-        el.setAttribute('placeholder', currentPh);
     });
 }
 

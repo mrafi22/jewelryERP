@@ -210,9 +210,15 @@ export default function Sidebar({ className = '' }) {
     return (
         <div className={`flex h-full flex-col shadow-xl ${className}`} style={{ backgroundColor: 'rgb(250, 151, 10)' }}>
             <div className="flex h-16 flex-shrink-0 items-center px-4" style={{ backgroundColor: 'rgba(0,0,0,0.1)' }}>
-                <Link href="/" className="flex items-center">
-                    <Gem className="h-7 w-7 text-amber-200" />
-                    <span className="ml-2.5 text-base font-black text-white tracking-wide truncate">{dynamicBrandName}</span>
+                <Link href="/" className="flex items-center w-full min-w-0">
+                    <Gem className="h-7 w-7 text-amber-200 flex-shrink-0" />
+                    <span
+                        data-no-translate
+                        title={dynamicBrandName}
+                        className="ml-2.5 text-[15px] font-black text-white tracking-normal truncate"
+                    >
+                        {dynamicBrandName}
+                    </span>
                 </Link>
             </div>
             

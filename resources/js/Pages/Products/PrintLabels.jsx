@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Head, Link } from '@inertiajs/react';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { useLanguage } from '@/Context/LanguageContext';
@@ -304,8 +305,8 @@ export default function PrintLabels({ categories = [], initialProducts = [] }) {
                 </div>
             </div>
 
-            {/* In-Page Print Preview Modal */}
-            {showPreviewModal && (
+            {/* In-Page Print Preview Modal (React Portal) */}
+            {showPreviewModal && createPortal(
                 <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 print:p-0 print:static print:bg-white">
                     <div className="bg-white rounded-2xl shadow-2xl max-w-5xl w-full max-h-[90vh] flex flex-col overflow-hidden border border-gray-200 print:border-none print:shadow-none print:max-w-none print:max-h-none print:w-full">
                         
@@ -449,7 +450,8 @@ export default function PrintLabels({ categories = [], initialProducts = [] }) {
                         </div>
 
                     </div>
-                </div>
+                </div>,
+                document.body
             )}
 
             {/* Print Stylesheet */}
